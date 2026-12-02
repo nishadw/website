@@ -8,9 +8,6 @@ export type ExpEntry = {
   period: string
   location?: string
   points: string[]
-  // Where a role's work is written up in full, the two link to each other
-  // rather than being listed twice as if they were separate things.
-  projectId?: string
 }
 
 // Single source of truth. The home page groups these by employer;
@@ -35,10 +32,9 @@ export const allExperience: ExpEntry[] = [
     id: "amazon-leo",
     org: "Amazon",
     unit: "Leo",
-    role: "ML Project Lead (contract)",
+    role: "Machine Learning Engineer",
     period: "Jan–May 2026",
     location: "College Park, MD",
-    projectId: "space-sustainability",
     points: [
       "Forecast international space policy a year ahead from published research",
       "Built the ingestion pipeline that made those signals reliable to forecast on",
@@ -61,7 +57,6 @@ export const allExperience: ExpEntry[] = [
     role: "Software Engineer Intern",
     period: "Jun–Aug 2025",
     location: "Annapolis Junction, MD",
-    projectId: "atak",
     points: [
       "Delivered an edge vision system that streams object positions to operators",
       "Hardened its models against adversarial inputs and ran them fully on-device",
@@ -70,7 +65,7 @@ export const allExperience: ExpEntry[] = [
   {
     id: "gdit-lead",
     org: "General Dynamics Information Technology",
-    role: "ML Project Lead (contract)",
+    role: "Machine Learning Engineer",
     period: "Jan–May 2025",
     location: "College Park, MD",
     points: [

@@ -13,24 +13,25 @@ export const metadata: Metadata = {
 }
 
 // Each pastime: what it is, then a line on why.
-const pastimes: { label: string; detail: ReactNode; note: string }[] = [
+// Each pastime: what it is, then a second line beneath.
+const pastimes: { label: string; detail: string; note: ReactNode }[] = [
   {
     label: "Golf",
-    detail: (
+    detail: "Competitive, handicap 2.3.",
+    note: (
       <>
-        Competitive, handicap 2.3. It is also where my first paper started:{" "}
+        Also where my first paper started:{" "}
         <Link href="/research#match-play" className="text-accent hover:underline">
           match play as a stochastic game
         </Link>
         .
       </>
     ),
-    note: "A round is eighteen small decisions under uncertainty, scored one at a time.",
   },
   {
     label: "Classical",
     detail: "Mahler, Saint-Saëns, Elgar",
-    note: "Late Romantics, mostly: big orchestras and long arcs that take their time to land.",
+    note: "Mahler for scale, Saint-Saëns for color, Elgar for melody.",
   },
   {
     label: "Movies",

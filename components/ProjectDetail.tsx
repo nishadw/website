@@ -2,8 +2,6 @@ import type { FC } from "react"
 import { projectTitle, type Project } from "@/lib/projects"
 import {
   FigFirstPassage,
-  FigAttention,
-  FigCascade,
   FigPositioning,
   FigDifficulty,
   FigMatchPlay,
@@ -14,23 +12,17 @@ import {
 // file so lib/projects.ts stays free of JSX and can be read on the server.
 const figures: Record<string, FC> = {
   "first-passage": FigFirstPassage,
-  "space-sustainability": FigAttention,
-  atak: FigCascade,
   positioning: FigPositioning,
   difficulty: FigDifficulty,
   "match-play": FigMatchPlay,
   triage: FigTriage,
 }
 
-/* The plate and the write-up, as one block.
- *
- * Shared by /research, where a project stands on its own, and /experience,
- * where it sits under the role that produced it. Sharing it is what keeps the
- * same work from being written twice in two voices. */
+/* The plate and the write-up, as one block: on /research, and for the
+ * independent project on /interests. */
 export default function ProjectDetail({
   project,
-  // On /experience the role heading already carries the company and dates, so
-  // the context line would only repeat them.
+  // Where a section heading already carries the context, it is not repeated.
   showContext = true,
 }: {
   project: Project

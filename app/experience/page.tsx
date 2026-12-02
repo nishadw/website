@@ -1,9 +1,7 @@
 import type { Metadata } from "next"
 import Footer from "@/components/Footer"
 import PageHeader from "@/components/PageHeader"
-import ProjectDetail from "@/components/ProjectDetail"
 import { groupExperience, type ExpEntry, type ExpGroup } from "@/lib/experience"
-import { projectById } from "@/lib/projects"
 
 export const metadata: Metadata = {
   title: "Experience · Nishad Wajge",
@@ -20,10 +18,6 @@ function yearSpan(g: ExpGroup) {
 }
 
 function Role({ exp }: { exp: ExpEntry }) {
-  // Where a role produced a write-up, it sits under the role, folded, so the
-  // ledger reads at a glance and the detail is one click away.
-  const project = exp.projectId ? projectById(exp.projectId) : undefined
-
   return (
     <div id={exp.id} className="scroll-mt-20 pt-6 first:pt-0">
       <h3 className="text-[20px] leading-[1.3] text-ink">{exp.unit ? `${exp.role} · ${exp.unit}` : exp.role}</h3>
@@ -40,18 +34,6 @@ function Role({ exp }: { exp: ExpEntry }) {
           </li>
         ))}
       </ul>
-
-      {project && (
-        <details className="group mt-5">
-          <summary className="inline-flex items-center gap-2 cursor-pointer list-none text-[14px] text-accent hover:underline [&::-webkit-details-marker]:hidden">
-            <span aria-hidden="true" className="inline-block transition-transform group-open:rotate-90">›</span>
-            How it works
-          </summary>
-          <div className="mt-6">
-            <ProjectDetail project={project} showContext={false} />
-          </div>
-        </details>
-      )}
     </div>
   )
 }
