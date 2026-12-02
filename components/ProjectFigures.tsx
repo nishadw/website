@@ -1,4 +1,5 @@
-import type { CSSProperties, ReactNode } from "react"
+import type { CSSProperties } from "react"
+import Plate from "@/components/Plate"
 
 /* Seven plates, one per project, each a three-panel sequence.
  *
@@ -13,8 +14,6 @@ import type { CSSProperties, ReactNode } from "react"
  * Timing lives in app/figures.css; coordinates here are matched to it.
  */
 
-const VB_W = 360
-const VB_H = 220
 
 type FigVars = Record<string, string>
 const v = (x: FigVars) => x as CSSProperties
@@ -37,80 +36,9 @@ function morph(p2: Pose, p3: Pose, extra: FigVars = {}): CSSProperties {
   })
 }
 
-type Scene = {
-  caption: string
-  // Drawn beneath the persisting objects: grounds, grids, axes.
-  under?: ReactNode
-  // Drawn above them: labels, brackets, anything that must stay readable.
-  node?: ReactNode
-}
-
 const T9 = "fill-meta text-[10px]"
 const T10 = "fill-meta text-[11px]"
 const T11 = "fill-ink text-[11px]"
-
-function Plate({
-  label,
-  scenes,
-  carriers,
-  dur = "15s",
-}: {
-  label: string
-  scenes: Scene[]
-  // The objects that persist across all three panels.
-  carriers?: ReactNode
-  dur?: string
-}) {
-  return (
-    <figure className="fig" style={v({ "--dur": dur })}>
-      <svg
-        viewBox={`0 0 ${VB_W} ${VB_H}`}
-        preserveAspectRatio="xMidYMid meet"
-        style={{ aspectRatio: `${VB_W} / ${VB_H}` }}
-        className="block w-full h-auto"
-        role="img"
-        aria-label={label}
-      >
-        <rect x="0.5" y="0.5" width={VB_W - 1} height={VB_H - 1} fill="none" className="stroke-hair" />
-
-        {scenes.map((s, i) =>
-          s.under ? (
-            <g key={`u${i}`} className={`fig-anim a-s${i + 1}`}>
-              {s.under}
-            </g>
-          ) : null
-        )}
-
-        {carriers}
-
-        {scenes.map((s, i) =>
-          s.node ? (
-            <g key={`n${i}`} className={`fig-anim a-s${i + 1}`}>
-              {s.node}
-            </g>
-          ) : null
-        )}
-      </svg>
-
-      <figcaption className="mt-2.5 flex items-start justify-between gap-4">
-        <span className="relative block flex-1 h-[62px] prose-serif text-[15px] leading-[1.35] text-body italic">
-          {scenes.map((s, i) => (
-            <span key={i} className={`absolute inset-0 fig-anim a-s${i + 1}`}>
-              {s.caption}
-            </span>
-          ))}
-        </span>
-        <span className="flex items-center gap-1.5 shrink-0 pt-1.5" aria-hidden="true">
-          {scenes.map((_, i) => (
-            <span key={i} className="relative block h-[3px] w-[14px] bg-hair">
-              <span className={`absolute inset-0 bg-accent fig-anim a-s${i + 1}`} />
-            </span>
-          ))}
-        </span>
-      </figcaption>
-    </figure>
-  )
-}
 
 type Num = number | string
 

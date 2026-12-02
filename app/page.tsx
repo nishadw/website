@@ -1,5 +1,6 @@
 import CopyEmail from "@/components/CopyEmail"
 import HeroField from "@/components/HeroField"
+import MotionToggle from "@/components/MotionToggle"
 import { externalLinks } from "@/lib/links"
 
 // The home page is the name, one line, and the field. Experience and research
@@ -7,8 +8,9 @@ import { externalLinks } from "@/lib/links"
 export default function HomePage() {
   return (
     <section className="relative h-[calc(100svh-3rem)] min-h-[520px] overflow-hidden bg-page">
-      {/* On a phone the field keeps to the lower half, clear of the text. */}
-      <div className="absolute inset-x-0 bottom-0 h-[55%] md:h-full">
+      {/* Full height only on landscape screens, where the text sits in empty sky
+          at the top left. Anything taller keeps the field to the lower half. */}
+      <div className="absolute inset-x-0 bottom-0 h-[55%] [@media(min-width:768px)_and_(min-aspect-ratio:4/3)]:h-full">
         <HeroField />
       </div>
 
@@ -19,6 +21,12 @@ export default function HomePage() {
           Researcher and engineer working on software, game theory, statistics, and machine learning.
         </p>
 
+        {/* Who vouches for the line above: school, employers, venues. */}
+        <div className="mt-6 space-y-1 text-[14px] leading-[1.5] text-meta">
+          <p>B.S. Computer Science, University of Maryland, December 2026</p>
+          <p>Amazon · General Dynamics · NeurIPS 2024 · Computational Statistics</p>
+        </div>
+
         <p className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-[16px] text-meta">
           <CopyEmail />
           {externalLinks.map((l) => (
@@ -28,6 +36,8 @@ export default function HomePage() {
           ))}
         </p>
       </div>
+
+      <MotionToggle className="absolute right-6 sm:right-12 bottom-6" />
     </section>
   )
 }

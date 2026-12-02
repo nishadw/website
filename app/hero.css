@@ -25,3 +25,14 @@
   .hf-veil  { display: none; }
   .hf-field { animation: none; }
 }
+
+/* components/GameTreeField.tsx writes its own per-ply keyframes. */
+
+/* ── Shared controls ───────────────────────────────────────────────────── */
+:root[data-motion-paused] .hero-anim {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .galton-balls { display: none; }
+}

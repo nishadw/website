@@ -1,4 +1,6 @@
 import type { Metadata } from "next"
+import type { ReactNode } from "react"
+import Link from "next/link"
 import Footer from "@/components/Footer"
 import PageHeader from "@/components/PageHeader"
 import SectionHeader from "@/components/SectionHeader"
@@ -10,13 +12,34 @@ export const metadata: Metadata = {
   description: "Reading, golf, film, and a systematic corner of a discretionary portfolio.",
 }
 
-const pastimes = [
-  { label: "Reading",    detail: "The Brothers Karamazov, White Nights, Letters from a Stoic" },
-  { label: "Golf",       detail: "A constant work in progress (Handicap: 2.3)" },
-  { label: "Movies",     detail: "The Godfather, Schindler's List, 12 Angry Men, Ratatouille" },
+// Each pastime: what it is, then a line on why. The notes are drafts.
+const pastimes: { label: string; detail: ReactNode; note: string }[] = [
+  {
+    label: "Golf",
+    detail: (
+      <>
+        Competitive, handicap 2.3. It is also where my first paper started:{" "}
+        <Link href="/research#match-play" className="text-accent hover:underline">
+          match play as a stochastic game
+        </Link>
+        .
+      </>
+    ),
+    note: "A round is eighteen small decisions under uncertainty, scored one at a time.",
+  },
+  {
+    label: "Reading",
+    detail: "The Brothers Karamazov, White Nights, Letters from a Stoic",
+    note: "Russians and Stoics: long arguments about how to live, from opposite ends.",
+  },
+  {
+    label: "Movies",
+    detail: "The Godfather, Schindler's List, 12 Angry Men, Ratatouille",
+    note: "Mostly films about judgment under pressure. Ratatouille counts.",
+  },
 ]
 
-export default function NowPage() {
+export default function InterestsPage() {
   return (
     <div className="bg-page">
       <div className="max-w-[1280px] mx-auto px-6 sm:px-12 pt-20 pb-28">
@@ -28,7 +51,10 @@ export default function NowPage() {
           {pastimes.map((h) => (
             <div key={h.label} className="grid sm:grid-cols-[13rem_minmax(0,1fr)] gap-x-10 gap-y-1 py-4 border-b border-hair">
               <span className="text-[14px] text-meta pt-1">{h.label}</span>
-              <span className="prose-serif text-[18.5px] leading-[1.45] text-body">{h.detail}</span>
+              <span>
+                <span className="block prose-serif text-[18.5px] leading-[1.45] text-body">{h.detail}</span>
+                <span className="block text-[14px] text-meta mt-1">{h.note}</span>
+              </span>
             </div>
           ))}
         </section>

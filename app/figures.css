@@ -323,3 +323,15 @@
 .o-left   { transform-origin: left; }
 .o-right  { transform-origin: right; }
 .o-center { transform-origin: center; }
+
+/* ── Controls ──────────────────────────────────────────────────────────────
+   Hover pauses a plate where it stands. A held plate (a step button pressed)
+   restarts every animation at a negative delay that lands on that panel, and
+   pauses there: the frame is exact, and pressing the step again resumes. */
+.fig:hover .fig-anim {
+  animation-play-state: paused;
+}
+.fig[data-held] .fig-anim {
+  animation-delay: calc(var(--d) - var(--seek));
+  animation-play-state: paused;
+}

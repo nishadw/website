@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import Footer from "@/components/Footer"
 import PageHeader from "@/components/PageHeader"
 import ProjectDetail from "@/components/ProjectDetail"
-import { allExperience, expName, type ExpEntry } from "@/lib/experience"
+import { groupExperience, type ExpEntry, type ExpGroup } from "@/lib/experience"
 import { projectById } from "@/lib/projects"
 
 export const metadata: Metadata = {
@@ -11,55 +11,78 @@ export const metadata: Metadata = {
     "Amazon Lab126, Amazon Leo, General Dynamics Information Technology, Booz Allen Hamilton, and the Internal Revenue Service.",
 }
 
-/* A ledger: the particulars (number, dates, place) in a narrow left column,
-   the work in the right. The left column is what a skimmer reads. */
-function ExperienceEntry({ exp, n }: { exp: ExpEntry; n: number }) {
-  // Where a role produced a write-up, it sits under the role rather than
-  // standing elsewhere as a second entry with the same contents.
+// "2025–2026", or "2024" when every role sits in one year.
+function yearSpan(g: ExpGroup) {
+  const years = g.roles.flatMap((r) => (r.period.match(/\d{4}/g) ?? []).map(Number))
+  const lo = Math.min(...years)
+  const hi = Math.max(...years)
+  return lo === hi ? String(lo) : `${lo}–${hi}`
+}
+
+function Role({ exp }: { exp: ExpEntry }) {
+  // Where a role produced a write-up, it sits under the role, folded, so the
+  // ledger reads at a glance and the detail is one click away.
   const project = exp.projectId ? projectById(exp.projectId) : undefined
 
   return (
-    <section id={exp.id} className="py-10 border-t border-hair scroll-mt-20">
-      <div className="grid md:grid-cols-[13rem_minmax(0,1fr)] gap-x-10 gap-y-3">
-        <div className="text-[14px] leading-[1.45] text-meta">
-          <span className="tnum">{String(n).padStart(2, "0")}</span>
-          <p className="tnum mt-3">{exp.period}</p>
-          {exp.location && <p>{exp.location}</p>}
-        </div>
+    <div id={exp.id} className="scroll-mt-20 pt-6 first:pt-0">
+      <h3 className="text-[20px] leading-[1.3] text-ink">{exp.unit ? `${exp.role} · ${exp.unit}` : exp.role}</h3>
+      <p className="text-[14px] text-meta mt-1">
+        <span className="tnum">{exp.period}</span>
+        {exp.location && ` · ${exp.location}`}
+      </p>
 
-        <div>
-          <h2 className="text-[26px] leading-[1.25] text-ink">{expName(exp)}</h2>
-          <p className="text-[17px] text-meta mt-1">{exp.role}</p>
-
-          <ul className="mt-5 space-y-3 max-w-[46rem]">
-            {exp.points.map((point, i) => (
-              <li key={i} className="prose-serif text-[18.5px] leading-[1.45] text-body pl-5 relative">
-                <span className="absolute left-0 text-meta" aria-hidden="true">–</span>
-                {point}
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
+      <ul className="mt-4 space-y-2.5 max-w-[46rem]">
+        {exp.points.map((point, i) => (
+          <li key={i} className="prose-serif text-[18.5px] leading-[1.45] text-body pl-5 relative">
+            <span className="absolute left-0 text-meta" aria-hidden="true">–</span>
+            {point}
+          </li>
+        ))}
+      </ul>
 
       {project && (
-        <div className="mt-10 md:ml-[calc(13rem+2.5rem)]">
-          <p className="text-[14px] text-meta mb-5">How it works</p>
-          <ProjectDetail project={project} showContext={false} />
-        </div>
+        <details className="group mt-5">
+          <summary className="inline-flex items-center gap-2 cursor-pointer list-none text-[14px] text-accent hover:underline [&::-webkit-details-marker]:hidden">
+            <span aria-hidden="true" className="inline-block transition-transform group-open:rotate-90">›</span>
+            How it works
+          </summary>
+          <div className="mt-6">
+            <ProjectDetail project={project} showContext={false} />
+          </div>
+        </details>
       )}
-    </section>
+    </div>
   )
 }
 
+/* A ledger: number and years in a narrow left column, the employer and its
+   roles in the right. Two roles at one employer read as one place. */
 export default function ExperiencePage() {
+  const groups = groupExperience()
+
   return (
     <div className="bg-page">
       <div className="max-w-[1280px] mx-auto px-6 sm:px-12 pt-20 pb-28">
         <PageHeader title="Experience" />
 
-        {allExperience.map((exp, i) => (
-          <ExperienceEntry key={exp.id} exp={exp} n={i + 1} />
+        {groups.map((g, i) => (
+          <section key={g.org} className="py-10 border-t border-hair">
+            <div className="grid md:grid-cols-[13rem_minmax(0,1fr)] gap-x-10 gap-y-3">
+              <div className="text-[14px] leading-[1.45] text-meta tnum">
+                <span>{String(i + 1).padStart(2, "0")}</span>
+                <p className="mt-3">{yearSpan(g)}</p>
+              </div>
+              <div>
+                <h2 className="text-[26px] leading-[1.25] text-ink mb-5">{g.org}</h2>
+                <div className="divide-y divide-hair [&>*]:pb-6 [&>*:last-child]:pb-0">
+                  {g.roles.map((r) => (
+                    <Role key={r.id} exp={r} />
+                  ))}
+                </div>
+              </div>
+            </div>
+          </section>
         ))}
 
         <Footer className="mt-12" />

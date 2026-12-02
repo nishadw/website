@@ -4,19 +4,22 @@ import Footer from "@/components/Footer"
 import PageHeader from "@/components/PageHeader"
 import ProjectDetail from "@/components/ProjectDetail"
 import { researchProjects } from "@/lib/projects"
-import { allResearch } from "@/lib/research"
+import Citation from "@/components/Citation"
+import { allResearch, paperById, venueLine } from "@/lib/research"
 
 // One ScholarlyArticle per published paper, so search engines can tie each
 // title to its venue and to its author.
+// Only papers he is an author of: claiming authorship of the rest would be wrong.
 const papersLd = allResearch
-  .filter((p) => p.href)
+  .filter((p) => p.href && p.authors)
   .map((p) => ({
     "@context": "https://schema.org",
     "@type": "ScholarlyArticle",
-    headline: p.title,
+    headline: p.publishedTitle ?? p.title,
     url: p.href,
-    publisher: p.publisher,
-    author: { "@type": "Person", name: "Nishad Wajge", url: "https://www.nishad.page" },
+    datePublished: p.year ? String(p.year) : undefined,
+    isPartOf: p.publisher,
+    author: p.authors!.map((name) => ({ "@type": "Person", name })),
   }))
 
 export const metadata: Metadata = {
@@ -46,11 +49,41 @@ export default function ResearchPage() {
           }
         />
 
-        {researchProjects.map((p) => (
-          <section key={p.id} id={p.id} className="py-12 border-t border-hair scroll-mt-20">
-            <ProjectDetail project={p} />
-          </section>
-        ))}
+        {/* The index: what a reviewer scans before deciding what to read. */}
+        <section className="mb-20" aria-label="Publications">
+          <div className="hidden sm:grid grid-cols-[2.5rem_minmax(0,1fr)_16rem_9rem] gap-x-6 pb-3 border-b border-hair text-[14px] text-meta">
+            <span>No.</span>
+            <span>Title</span>
+            <span>Venue</span>
+            <span>Role</span>
+          </div>
+          {allResearch.map((p, i) => (
+            <a
+              key={p.id}
+              href={`#${p.id}`}
+              className="group grid grid-cols-[2.5rem_minmax(0,1fr)] sm:grid-cols-[2.5rem_minmax(0,1fr)_16rem_9rem] gap-x-6 gap-y-1 py-4 border-b border-hair"
+            >
+              <span className="text-[14px] text-meta tnum pt-0.5">{String(i + 1).padStart(2, "0")}</span>
+              <span className="text-[17px] leading-[1.35] text-ink group-hover:text-accent group-hover:underline">{p.title}</span>
+              <span className="col-start-2 sm:col-start-auto text-[14px] text-meta pt-0.5">{venueLine(p)}</span>
+              <span className="col-start-2 sm:col-start-auto text-[14px] text-meta pt-0.5">{p.status}</span>
+            </a>
+          ))}
+        </section>
+
+        {researchProjects.map((p) => {
+          const paper = p.researchId ? paperById(p.researchId) : undefined
+          return (
+            <section key={p.id} id={p.id} className="py-12 border-t border-hair scroll-mt-20">
+              <ProjectDetail project={p} />
+              {paper && (paper.authors || paper.publishedTitle) && (
+                <div className="md:ml-[calc(360px+3.5rem)]">
+                  <Citation paper={paper} />
+                </div>
+              )}
+            </section>
+          )
+        })}
 
         <Footer className="mt-12" />
 

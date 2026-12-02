@@ -1,3 +1,5 @@
+import { gauss, rng } from "@/lib/hero/rng"
+
 /* The home page's backdrop: thirty-four diffusions drifting up the screen.
  * Each stops where it first meets an unseen ceiling and leaves a blue mark;
  * the rest run off the right edge. No axes, no labels. It is the picture
@@ -19,23 +21,6 @@ const STEPS = W / DX
 const N = 34
 // Paths drawn in the brand blue rather than grey.
 const BLUE = new Set([3, 11, 19, 27])
-
-function rng(seed: number) {
-  let a = seed
-  return () => {
-    a |= 0
-    a = (a + 0x6d2b79f5) | 0
-    let t = Math.imul(a ^ (a >>> 15), 1 | a)
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296
-  }
-}
-
-function gauss(r: () => number) {
-  let u = 0
-  while (!u) u = r()
-  return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * r())
-}
 
 type Path = { d: string; hit: number | null }
 
@@ -74,7 +59,7 @@ export default function HeroField({ className = "" }: { className?: string }) {
       className={`block w-full h-full ${className}`}
       aria-hidden="true"
     >
-      <g className="hf-field">
+      <g className="hf-field hero-anim">
         {paths.map((p, i) => (
           <path
             key={i}
@@ -93,7 +78,7 @@ export default function HeroField({ className = "" }: { className?: string }) {
 
       {/* The veil: page-coloured, it slides right to uncover the field. Its
           left edge carries a thin rule, the present moment. */}
-      <g className="hf-veil">
+      <g className="hf-veil hero-anim">
         <rect x="0" y="-20" width={W + 40} height={H + 40} className="fill-page" />
         <line x1="0" x2="0" y1="0" y2={H} className="stroke-ember" strokeWidth="1" strokeOpacity="0.6" />
       </g>
