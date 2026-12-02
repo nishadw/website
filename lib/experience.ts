@@ -16,20 +16,19 @@ export type ExpEntry = {
 // Single source of truth. The home page groups these by employer;
 // /experience shows every role in full. Newest first.
 //
-// Two bullets a role, high level: what the work was and what it was for.
-// No figures and no stack. The resume carries those, and it goes to people
-// who asked for it rather than to everyone who did not.
+// Two bullets a role, each one line at desktop width (about 80 characters):
+// what the work was and what it was for. No figures and no stack.
 export const allExperience: ExpEntry[] = [
   {
     id: "amazon",
     org: "Amazon",
-    unit: "Lab126",
+    unit: "Smart Vehicles",
     role: "Software Engineer Intern",
     period: "Jun–Sep 2026",
     location: "Sunnyvale, CA",
     points: [
-      "Shipped on-device speaker identification to a production vehicle fleet, personalizing the voice assistant without added latency",
-      "Designed the statistical evaluation governing whether a retrained model is promoted over the one in production",
+      "Shipped on-device speaker identification to a production vehicle fleet",
+      "Designed the statistical test that decides when a retrained model ships",
     ],
   },
   {
@@ -41,8 +40,19 @@ export const allExperience: ExpEntry[] = [
     location: "College Park, MD",
     projectId: "space-sustainability",
     points: [
-      "Forecast the direction of international space policy a year ahead from current academic, government and industry publishing",
-      "Built the ingestion and filtering pipeline that made those signals reliable enough to forecast against",
+      "Forecast international space policy a year ahead from published research",
+      "Built the ingestion pipeline that made those signals reliable to forecast on",
+    ],
+  },
+  {
+    id: "mercor",
+    org: "Mercor",
+    role: "Software Engineer",
+    period: "Nov 2025–May 2026",
+    location: "San Francisco, CA",
+    points: [
+      "Built an RLHF preference-data pipeline for training LLM coding agents",
+      "Benchmarked LLMs against human baselines in coding, science and cryptography",
     ],
   },
   {
@@ -53,8 +63,8 @@ export const allExperience: ExpEntry[] = [
     location: "Annapolis Junction, MD",
     projectId: "atak",
     points: [
-      "Delivered an edge vision system from scratch that identifies objects in live video and streams their positions to operators in the field",
-      "Hardened the models against deliberately deceptive inputs and brought the full pipeline onto the handset, with no network dependency",
+      "Delivered an edge vision system that streams object positions to operators",
+      "Hardened its models against adversarial inputs and ran them fully on-device",
     ],
   },
   {
@@ -64,8 +74,8 @@ export const allExperience: ExpEntry[] = [
     period: "Jan–May 2025",
     location: "College Park, MD",
     points: [
-      "Led an engineering team building a retrieval assistant that let analysts query an agency record corpus directly",
-      "Reduced analyst discovery time from hours to minutes while improving retrieval accuracy",
+      "Led a team building a retrieval assistant over an agency's record corpus",
+      "Cut analyst search time from hours to minutes",
     ],
   },
   {
@@ -75,8 +85,8 @@ export const allExperience: ExpEntry[] = [
     period: "Sep–Dec 2024",
     location: "McLean, VA",
     points: [
-      "Automated the review of medical policy documents, with human judgment retained at each decision point",
-      "Replaced a manual audit process with one that surfaces only the cases requiring review",
+      "Automated medical policy review, keeping human judgment at each decision",
+      "Replaced a manual audit with one that surfaces only cases needing review",
     ],
   },
   {
@@ -86,8 +96,8 @@ export const allExperience: ExpEntry[] = [
     period: "Jan–Dec 2024",
     location: "Washington, DC",
     points: [
-      "Delivered the data pipeline underlying fraud detection across the national filing system",
-      "Modernized the division's build and delivery system, removing a long-standing bottleneck for its engineers",
+      "Delivered the data pipeline behind fraud detection for national tax filings",
+      "Modernized the division's build system, removing a bottleneck for engineers",
     ],
   },
 ]

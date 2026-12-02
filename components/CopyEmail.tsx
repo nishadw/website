@@ -3,43 +3,40 @@
 import { useState } from "react"
 import posthog from "posthog-js"
 
-// The address is assembled on click, so it never sits in the HTML for a
-// scraper to read. Once revealed it stays on screen as a mailto link, for
-// anyone whose clipboard is blocked or who would rather read it.
+// Reads "Email". A click copies the address and says so; the address is
+// assembled only then, so it never sits in the HTML for a scraper. If the
+// clipboard is refused, the address appears as a mailto link instead.
 const parts = ["nishad.wajge", "gmail.com"]
 
 export default function CopyEmail({ className = "" }: { className?: string }) {
-  const [address, setAddress] = useState<string | null>(null)
-  const [copied, setCopied] = useState(false)
+  const [state, setState] = useState<"idle" | "copied" | "shown">("idle")
+  const address = parts.join("@")
 
-  if (address) {
+  if (state === "shown") {
     return (
-      <span className={className}>
-        <a href={`mailto:${address}`} className="text-accent hover:underline">
-          {address}
-        </a>
-        {copied && <span className="text-meta"> (copied)</span>}
-      </span>
+      <a href={`mailto:${address}`} className={`text-accent hover:underline ${className}`}>
+        {address}
+      </a>
     )
   }
 
   return (
     <button
       type="button"
+      title="Copy email address"
       className={`text-accent hover:underline ${className}`}
       onClick={async () => {
-        const a = parts.join("@")
-        setAddress(a)
-        posthog.capture("email_revealed")
+        posthog.capture("email_copied")
         try {
-          await navigator.clipboard.writeText(a)
-          setCopied(true)
+          await navigator.clipboard.writeText(address)
+          setState("copied")
+          setTimeout(() => setState("idle"), 1800)
         } catch {
-          // Clipboard refused; the address is on screen regardless.
+          setState("shown")
         }
       }}
     >
-      Copy email
+      <span aria-live="polite">{state === "copied" ? "Copied" : "Email"}</span>
     </button>
   )
 }

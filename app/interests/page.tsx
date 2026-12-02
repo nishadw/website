@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   description: "Reading, golf, film, and a systematic corner of a discretionary portfolio.",
 }
 
-// Each pastime: what it is, then a line on why. The notes are drafts.
+// Each pastime: what it is, then a line on why.
 const pastimes: { label: string; detail: ReactNode; note: string }[] = [
   {
     label: "Golf",
@@ -28,9 +28,9 @@ const pastimes: { label: string; detail: ReactNode; note: string }[] = [
     note: "A round is eighteen small decisions under uncertainty, scored one at a time.",
   },
   {
-    label: "Reading",
-    detail: "The Brothers Karamazov, White Nights, Letters from a Stoic",
-    note: "Russians and Stoics: long arguments about how to live, from opposite ends.",
+    label: "Classical",
+    detail: "Mahler, Saint-Saëns, Elgar",
+    note: "Late Romantics, mostly: big orchestras and long arcs that take their time to land.",
   },
   {
     label: "Movies",

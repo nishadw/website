@@ -38,12 +38,13 @@ export const allProjects: Project[] = [
   {
     id: "first-passage",
     researchId: "first-passage",
-    short: "First-passage likelihoods",
+    short: "Drawdown risk",
     context: "First author · in preparation",
     blurb:
-      "An avocado is photographed every few days until it spoils. From those few looks, predict the day it turns, with an interval you can plan against. The hidden state is a diffusion; spoilage is the moment it first crosses a line, solved exactly rather than simulated.",
-    keywords: ["neural SDEs", "first-passage times", "Fokker–Planck equations", "interval censoring"],
-    links: [{ label: "Repository", href: "https://github.com/nishadw/produce-sde" }],
+      "The risk a portfolio manager answers for is a drawdown: a fall from the peak deep enough to force a decision. This learns a portfolio's drift and diffusion as a neural SDE and forecasts drawdown risk as a first-passage probability, the chance the limit is breached by each horizon.",
+    keywords: ["neural SDEs", "first-passage probabilities", "drawdown risk"],
+    links: [],
+    note: "Code to follow.",
   },
   {
     id: "space-sustainability",
@@ -114,7 +115,7 @@ export const allProjects: Project[] = [
     id: "triage",
     researchId: "triage",
     short: "Implicit bias in triage",
-    context: "Co-author · Annals of Biomedical Science and Engineering, 2023 · JUST Health, Stanford School of Medicine, 2022",
+    context: "Co-author · Annals of Biomedical Science and Engineering, 2023 · also in JUST Health, Stanford School of Medicine, 2022",
     blurb:
       "Who gets admitted at the emergency room door, and what actually decided it. At the same severity, patients on federally run insurance were admitted less often than those on private plans. Language, against expectation, was not a barrier.",
     keywords: ["Shapley attribution", "game-theoretic interpretability", "ensemble classification"],

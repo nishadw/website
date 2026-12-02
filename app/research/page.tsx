@@ -25,7 +25,7 @@ const papersLd = allResearch
 export const metadata: Metadata = {
   title: "Research · Nishad Wajge",
   description:
-    "Exact first-passage likelihoods for neural diffusions, standardized difficulty labels for profiling LLMs, match play as a Markov decision process, and implicit bias in hospital triage.",
+    "Drawdown risk as a first-passage probability under neural SDEs, standardized difficulty labels for profiling LLMs, match play as a Markov decision process, and implicit bias in hospital triage.",
 }
 
 export default function ResearchPage() {
@@ -65,7 +65,10 @@ export default function ResearchPage() {
             >
               <span className="text-[14px] text-meta tnum pt-0.5">{String(i + 1).padStart(2, "0")}</span>
               <span className="text-[17px] leading-[1.35] text-ink group-hover:text-accent group-hover:underline">{p.title}</span>
-              <span className="col-start-2 sm:col-start-auto text-[14px] text-meta pt-0.5">{venueLine(p)}</span>
+              <span className="col-start-2 sm:col-start-auto text-[14px] text-meta pt-0.5">
+                {venueLine(p)}
+                {p.alsoIn && <span className="block">Also in {p.alsoIn}</span>}
+              </span>
               <span className="col-start-2 sm:col-start-auto text-[14px] text-meta pt-0.5">{p.status}</span>
             </a>
           ))}

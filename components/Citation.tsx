@@ -33,6 +33,7 @@ export default function Citation({ paper }: { paper: Paper }) {
           </>
         )}
       </p>
+      {paper.alsoIn && <p className="mt-1">Also in {paper.alsoIn}</p>}
 
       {paper.bibtex && (
         <details className="group mt-3">

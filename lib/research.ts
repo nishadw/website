@@ -12,6 +12,8 @@ export type Paper = {
   authors?: string[]
   // The title as published, where it differs from the short one above.
   publishedTitle?: string
+  // A second place the same work appeared, such as an article alongside the journal paper.
+  alsoIn?: string
   // Volume, issue and pages, as a citation would set them.
   details?: string
   doi?: string
@@ -26,7 +28,7 @@ export const SELF = "Nishad Wajge"
 export const allResearch: Paper[] = [
   {
     id: "first-passage",
-    title: "Neural Stochastic Differential Equations for Produce Quality",
+    title: "Neural Stochastic Differential Equations for Portfolio Risk",
     publisher: "In preparation",
     status: "First author",
     href: "",
@@ -72,6 +74,7 @@ export const allResearch: Paper[] = [
     year: 2023,
     status: "Co-author",
     href: "https://www.biomedscijournal.com/journals/abse/abse-aid1022.php",
+    alsoIn: "JUST Health, Stanford School of Medicine, 2022",
     authors: ["Patrick Ting", "Aayaan Sahu", "Nishad Wajge", "Vineet Rao", "Hiresh Poosarla", "Phil Mui"],
     details: "7(1), 024",
     doi: "10.29328/journal.abse.1001022",

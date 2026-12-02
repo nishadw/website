@@ -8,7 +8,7 @@ import { projectById } from "@/lib/projects"
 export const metadata: Metadata = {
   title: "Experience · Nishad Wajge",
   description:
-    "Amazon Lab126, Amazon Leo, General Dynamics Information Technology, Booz Allen Hamilton, and the Internal Revenue Service.",
+    "Amazon Smart Vehicles, Amazon Leo, Mercor, General Dynamics Information Technology, Booz Allen Hamilton, and the Internal Revenue Service.",
 }
 
 // "2025–2026", or "2024" when every role sits in one year.
@@ -32,7 +32,7 @@ function Role({ exp }: { exp: ExpEntry }) {
         {exp.location && ` · ${exp.location}`}
       </p>
 
-      <ul className="mt-4 space-y-2.5 max-w-[46rem]">
+      <ul className="mt-4 space-y-1.5 max-w-[52rem]">
         {exp.points.map((point, i) => (
           <li key={i} className="prose-serif text-[18.5px] leading-[1.45] text-body pl-5 relative">
             <span className="absolute left-0 text-meta" aria-hidden="true">–</span>

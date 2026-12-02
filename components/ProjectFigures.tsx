@@ -73,156 +73,134 @@ function Arrow({
 }
 
 /* ═══════════════════════════════════════════════════════════════════════
-   1 · Exact first-passage likelihoods
-       Four photographs become four points on a latent path, then four
-       marks of history on a forecast axis.
+   1 · Neural SDEs for portfolio risk
+       A portfolio's history, with its running peak and drawdown limit,
+       compresses to the left of "today"; sample paths of a learned SDE fan
+       out from there; the fan becomes the probability of first breaching the
+       limit by each horizon.
    ═══════════════════════════════════════════════════════════════════════ */
 
-// The latent path. The four visit times are nodes on it, so the observations
-// land exactly on the trajectory when they move.
-const VISITS = [62, 122, 182, 242]
-const VISIT_Y = [147, 128, 104, 78]
-const WALK =
-  "34,152 46,145 58,149 62,147 74,138 86,142 98,131 110,135 122,128 134,118 146,122 158,110 170,114 182,104 194,96 206,100 218,88 230,92 242,78 254,66 266,56 272,48"
-const WALK_FAINT_A =
-  "34,152 50,148 66,152 82,144 98,148 114,138 130,142 146,132 162,136 178,124 194,128 210,114 226,118 242,102 258,88 274,70 288,56 296,48"
-const WALK_FAINT_B =
-  "34,152 52,154 70,148 88,152 106,146 124,150 142,142 160,146 178,136 196,140 214,130 232,134 250,122 268,112 286,92 304,72 318,56 324,48"
-// Where the visit marks compress to once the panel becomes a forecast.
-const HIST_X = [40, 56, 72, 88]
+// Portfolio value, drawn with higher value higher on the page (lower y).
+const HX = Array.from({ length: 20 }, (_, i) => 30 + i * 16)
+const HY = [132, 126, 129, 118, 121, 110, 114, 102, 106, 95, 98, 86, 90, 78, 72, 80, 88, 84, 96, 104]
+const HIST = HX.map((x, i) => `${x},${HY[i]}`).join(" ")
+// The running peak, as a step line, and the drawdown limit a fixed fall below it.
+const DRAW = 50
+const PEAK = HY.map((_, i) => Math.min(...HY.slice(0, i + 1)))
+const step = (ys: number[]) =>
+  ys.map((y, i) => (i === 0 ? `M${HX[0]},${y}` : `H${HX[i]}V${y}`)).join("") + `H${HX[HX.length - 1]}`
+const PEAK_D = step(PEAK)
+const LIMIT_D = step(PEAK.map((y) => y + DRAW))
+const LIMIT_NOW = PEAK[PEAK.length - 1] + DRAW
+
+// Where the history ends once it is compressed to 40% from the left.
+const TODAY_X = 30 + (334 - 30) * 0.4
+const TODAY_Y = HY[HY.length - 1]
+
+// Sample paths of the learned SDE from today, stopped at the limit.
+const FAN = (() => {
+  let a = 41
+  const r = () => {
+    a = (a * 1103515245 + 12345) % 2147483648
+    return a / 2147483648
+  }
+  const g = () => Math.sqrt(-2 * Math.log(r() || 1e-9)) * Math.cos(2 * Math.PI * r())
+  return Array.from({ length: 7 }, () => {
+    let y = TODAY_Y
+    const pts = [`${TODAY_X.toFixed(1)},${y}`]
+    let hit: number | null = null
+    for (let x = TODAY_X + 8; x <= 334; x += 8) {
+      y += -0.5 + 6.5 * g()
+      if (y >= LIMIT_NOW) {
+        pts.push(`${x.toFixed(1)},${LIMIT_NOW}`)
+        hit = x
+        break
+      }
+      pts.push(`${x.toFixed(1)},${y.toFixed(1)}`)
+    }
+    return { pts: pts.join(" "), hit }
+  })
+})()
 
 export function FigFirstPassage() {
   return (
     <Plate
-      label="Three panels. Observations taken at four irregular visits, with the event falling after the last one. The same four observations become points on a latent diffusion that crosses a boundary. The four then compress into history on a time axis, under the predicted event-time density and its interval."
-      carriers={VISITS.map((x, i) => (
-        <g
-          key={x}
-          className="fig-anim a-morph"
-          style={morph(
-            { y: VISIT_Y[i] - 96, s: 0.22 },
-            { x: HIST_X[i] - x, y: 80, s: 0.18 }
-          )}
-        >
-          <rect
-            x={x - 15}
-            y="82"
-            width="28"
-            height="28"
-            strokeWidth="1.2"
-            vectorEffect="non-scaling-stroke"
-            className="fill-page stroke-ink"
-          />
-          <circle
-            cx={x - 1}
-            cy="96"
-            r={4 + i * 2}
-            fill="none"
-            strokeWidth="1.2"
-            vectorEffect="non-scaling-stroke"
-            className="stroke-ink"
-          />
+      label="Three panels. A portfolio's value over time, with its running peak and a drawdown limit a fixed fall below it. The history compresses to the left of today, and sample paths of a learned stochastic differential equation fan out, some stopping at the limit. The fan becomes a rising curve: the probability the limit is first breached by each horizon."
+      carriers={
+        <g className="fig-anim a-morph o-left" style={morph({ sx: 0.4 }, { sx: 0.4 })}>
+          <polyline points={HIST} fill="none" strokeWidth="1.4" strokeLinejoin="round" vectorEffect="non-scaling-stroke" className="stroke-ink" />
         </g>
-      ))}
+      }
       scenes={[
         {
-          caption: "The subject is observed at four irregular visits. The event happens after the last one, at an unknown time.",
-          under: <line x1="30" y1="160" x2="334" y2="160" strokeWidth="1" className="stroke-ink" />,
+          caption: "A portfolio is marked every day. The risk that matters is a drawdown: a fall from its running peak past a set limit.",
+          under: <line x1="30" y1="176" x2="334" y2="176" strokeWidth="1" className="stroke-hair" />,
           node: (
             <>
-              {VISITS.map((x, i) => (
-                <g key={x}>
-                  <line x1={x} y1="160" x2={x} y2="167" strokeWidth="1" className="stroke-ink" />
-                  <text x={x} y="182" textAnchor="middle" className={T9}>
-                    t{i}
-                  </text>
-                </g>
-              ))}
-              <rect
-                x="286"
-                y="82"
-                width="28"
-                height="28"
-                fill="none"
-                strokeWidth="1.2"
-                strokeDasharray="3 3"
-                className="stroke-meta"
-              />
-              <text x="300" y="102" textAnchor="middle" className="fill-meta text-[14px]">
-                ?
+              <path d={PEAK_D} fill="none" strokeWidth="1" strokeDasharray="3 3" className="stroke-meta" />
+              <path d={LIMIT_D} fill="none" strokeWidth="1.2" strokeDasharray="4 3" className="stroke-ember" />
+              <text x="334" y="64" textAnchor="end" className={T9}>
+                running peak
               </text>
-              <line x1="300" y1="160" x2="300" y2="167" strokeWidth="1" strokeDasharray="2 2" className="stroke-meta" />
-              <path d="M242,140 L242,132 L300,132 L300,140" fill="none" strokeWidth="1.2" className="stroke-ink" />
-              <text x="271" y="126" textAnchor="middle" className={T9}>
-                event in this interval
+              <text x="334" y={LIMIT_NOW + 14} textAnchor="end" className={T9}>
+                drawdown limit
               </text>
-              <text x="30" y="200" className={T9}>
-                interval censored · no continuous monitoring
-              </text>
-            </>
-          ),
-        },
-        {
-          caption: "Each observation pins a latent diffusion whose clock is set by the conditions. The event is its first passage across the boundary.",
-          under: (
-            <>
-              <line x1="30" y1="34" x2="30" y2="162" strokeWidth="1" className="stroke-hair" />
-              <line x1="30" y1="162" x2="334" y2="162" strokeWidth="1" className="stroke-hair" />
-              <polyline points={WALK_FAINT_A} fill="none" strokeWidth="1" strokeLinejoin="round" className="stroke-hair" />
-              <polyline points={WALK_FAINT_B} fill="none" strokeWidth="1" strokeLinejoin="round" className="stroke-hair" />
-              <polyline points={WALK} fill="none" strokeWidth="1.4" strokeLinejoin="round" className="stroke-ink" />
-            </>
-          ),
-          node: (
-            <>
-              <line x1="30" y1="48" x2="334" y2="48" strokeWidth="1" strokeDasharray="4 3" className="stroke-ink" />
-              <text x="24" y="45" textAnchor="end" className={T9}>
-                b
-              </text>
-              <circle cx="272" cy="48" r="3.4" strokeWidth="1.2" className="fill-page stroke-ink" />
-              <text x="278" y="42" className={T9}>
-                first passage
-              </text>
-              <text x="30" y="182" className={T9}>
-                learned drift · Arrhenius clock · Fokker–Planck transition
-              </text>
-              <text x="334" y="182" textAnchor="end" className={T9}>
+              <text x="334" y="192" textAnchor="end" className={T9}>
                 time
               </text>
             </>
           ),
         },
         {
-          caption: "Solving the Kolmogorov equations on a grid gives the event-time density exactly, so the reported interval is calibrated rather than nominal.",
-          under: <line x1="30" y1="176" x2="334" y2="176" strokeWidth="1" className="stroke-ink" />,
+          caption: "Neural networks learn the drift and diffusion of an SDE from that history. From today, the paths it implies fan out.",
+          under: (
+            <>
+              <line x1="30" y1="176" x2="334" y2="176" strokeWidth="1" className="stroke-hair" />
+              <line x1={TODAY_X} y1="40" x2={TODAY_X} y2="176" strokeWidth="1" strokeDasharray="2 3" className="stroke-meta" />
+            </>
+          ),
           node: (
             <>
-              <text x="64" y="196" textAnchor="middle" className={T9}>
-                history
-              </text>
-              <line x1="100" y1="52" x2="100" y2="176" strokeWidth="1" strokeDasharray="2 3" className="stroke-meta" />
-              <text x="105" y="60" className={T9}>
+              <line x1={TODAY_X} y1={LIMIT_NOW} x2="334" y2={LIMIT_NOW} strokeWidth="1.2" strokeDasharray="4 3" className="stroke-ember" />
+              {FAN.map((f, i) => (
+                <g key={i}>
+                  <polyline points={f.pts} fill="none" strokeWidth="1" strokeLinejoin="round" className="stroke-meta" />
+                  {f.hit !== null && <circle cx={f.hit} cy={LIMIT_NOW} r="2.6" className="fill-ember" />}
+                </g>
+              ))}
+              <text x={TODAY_X + 5} y="48" className={T9}>
                 today
               </text>
-              <path
-                d="M100,175 C148,172 170,150 200,130 C230,111 258,130 288,155 C308,168 322,173 334,175"
-                fill="none"
-                strokeWidth="1.6"
-                className="stroke-ink"
-              />
-              <line x1="160" y1="92" x2="160" y2="176" strokeWidth="1" className="stroke-meta" />
-              <line x1="268" y1="92" x2="268" y2="176" strokeWidth="1" className="stroke-meta" />
-              <path d="M160,86 L160,78 L268,78 L268,86" fill="none" strokeWidth="1.2" className="stroke-ink" />
-              <text x="214" y="72" textAnchor="middle" className={T10}>
-                80% credible interval
+              <text x="30" y="196" className={T9}>
+                dX = μθ(X) dt + σθ(X) dW
               </text>
-              <path d="M205,126 L210,118 L200,118 Z" className="fill-ink" />
-              <line x1="205" y1="126" x2="205" y2="176" strokeWidth="1.4" className="stroke-ink" />
-              <text x="100" y="196" className={T9}>
-                P(event by day h | history)
+            </>
+          ),
+        },
+        {
+          caption: "Risk is a first-passage probability: the chance the limit is first breached by each horizon, read off the learned dynamics.",
+          under: (
+            <>
+              <line x1="30" y1="176" x2="334" y2="176" strokeWidth="1" className="stroke-hair" />
+              <line x1={TODAY_X} y1="40" x2={TODAY_X} y2="176" strokeWidth="1" strokeDasharray="2 3" className="stroke-meta" />
+            </>
+          ),
+          node: (
+            <>
+              <path
+                d={`M${TODAY_X},175 C200,174 222,150 250,122 C276,98 304,88 334,84`}
+                fill="none"
+                strokeWidth="1.8"
+                className="stroke-ember"
+              />
+              <text x={TODAY_X + 5} y="48" className={T9}>
+                today
+              </text>
+              <text x="334" y="74" textAnchor="end" className={T9}>
+                P(limit breached by h)
               </text>
               <text x="334" y="196" textAnchor="end" className={T9}>
-                days ahead
+                horizon
               </text>
             </>
           ),
