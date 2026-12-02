@@ -16,20 +16,15 @@ if (typeof window !== 'undefined' && PH_KEY && !posthog.__loaded) {
     ui_host: PH_UI_HOST,
     defaults: '2025-11-30',
 
-    // Everything the free tier includes, switched on client-side.
-    person_profiles: 'always',            // person per visitor, anonymous or not
-    autocapture: true,                    // clicks, inputs, form submits
+    // Enough to answer "who came, from where, and what did they open".
+    // No replay, no heatmaps, no console capture: they cost weight on every
+    // visit and answer questions a personal site does not have.
+    person_profiles: 'identified_only',
+    autocapture: true,
     capture_pageview: 'history_change',   // SPA route changes count as pageviews
-    capture_pageleave: true,              // needed for bounce rate / time on page
-    capture_dead_clicks: true,
-    rageclick: true,
-    capture_heatmaps: true,               // heatmaps + scroll depth
+    capture_pageleave: true,              // bounce rate and time on page
     capture_exceptions: true,             // error tracking
-    capture_performance: { web_vitals: true, network_timing: true },
-    disable_session_recording: false,     // replay; also enabled in project settings
-    enable_recording_console_log: true,
-    session_recording: { maskAllInputs: true },
-    // Surveys and feature flags load on demand; both are on in project settings.
+    disable_session_recording: true,
 
     debug: process.env.NODE_ENV === 'development',
   })
@@ -62,22 +57,11 @@ export function PHProvider({ children }: { children: React.ReactNode }) {
   return <PostHogProvider client={posthog}>{children}</PostHogProvider>
 }
 
-// Writes `class="dark"` (or nothing) on <html>; the palette in globals.css keys off it.
-//
-// `forcedTheme="light"` pins the site to the light palette and ignores both the
-// OS setting and anything already stored. The dark palette, the toggle and the
-// system-preference wiring are all still here: to bring dark mode back, delete
-// `forcedTheme` below and remount <ThemeToggle /> in app/layout.tsx. Nothing
-// else has to change.
+// Writes `class="dark"` (or nothing) on <html>; the palette in globals.css keys
+// off it. Follows the OS until the visitor picks one with the masthead toggle.
 export function Themed({ children }: { children: React.ReactNode }) {
   return (
-    <ThemeProvider
-      attribute="class"
-      forcedTheme="light"
-      defaultTheme="light"
-      enableSystem={false}
-      disableTransitionOnChange
-    >
+    <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
       {children}
     </ThemeProvider>
   )

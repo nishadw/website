@@ -29,3 +29,6 @@ next-env.d.ts
 
 # Playwright MCP debug output
 .playwright-mcp/
+
+# macOS
+.DS_Store

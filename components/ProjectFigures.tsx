@@ -45,8 +45,8 @@ type Scene = {
   node?: ReactNode
 }
 
-const T9 = "fill-meta text-[9px]"
-const T10 = "fill-meta text-[10px]"
+const T9 = "fill-meta text-[10px]"
+const T10 = "fill-meta text-[11px]"
 const T11 = "fill-ink text-[11px]"
 
 function Plate({
@@ -93,7 +93,7 @@ function Plate({
       </svg>
 
       <figcaption className="mt-2.5 flex items-start justify-between gap-4">
-        <span className="relative block flex-1 h-[38px] text-[14px] leading-[1.35] text-meta italic">
+        <span className="relative block flex-1 h-[62px] text-[15px] leading-[1.35] text-body italic">
           {scenes.map((s, i) => (
             <span key={i} className={`absolute inset-0 fig-anim a-s${i + 1}`}>
               {s.caption}
@@ -103,7 +103,7 @@ function Plate({
         <span className="flex items-center gap-1.5 shrink-0 pt-1.5" aria-hidden="true">
           {scenes.map((_, i) => (
             <span key={i} className="relative block h-[3px] w-[14px] bg-hair">
-              <span className={`absolute inset-0 bg-ink fig-anim a-s${i + 1}`} />
+              <span className={`absolute inset-0 bg-accent fig-anim a-s${i + 1}`} />
             </span>
           ))}
         </span>

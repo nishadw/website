@@ -60,7 +60,7 @@ export default function ProjectDetail({
                 key={l.href}
                 href={l.href}
                 {...(offsite ? { target: "_blank", rel: "noreferrer" } : {})}
-                className="text-ink hover:underline"
+                className="text-accent hover:underline"
               >
                 {l.label} <span aria-hidden="true">{offsite ? "↗" : "→"}</span>
               </a>

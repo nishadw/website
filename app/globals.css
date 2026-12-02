@@ -4,49 +4,47 @@
 @import url('https://fonts.googleapis.com/css2?family=Tinos:ital,wght@0,400;0,700;1,400;1,700&display=swap');
 
 @import './figures.css';
+@import './hero.css';
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* One palette, two themes. Four text/surface roles plus one hairline.
-   Values are space-separated RGB so Tailwind's `/opacity` modifiers work:
-   text-ink - text-body - text-meta - bg-page - border-hair
+/* One palette, two themes. Paper, ink, and two inks of colour. Values are
+   space-separated RGB so Tailwind's `/opacity` modifiers work:
+   bg-page - text-ink - text-body - text-meta - border-hair - text-accent - text-ember
 
-   The page is locked to light in app/providers.tsx. The dark palette below is
-   kept intact and unused: delete `forcedTheme` there and remount ThemeToggle in
-   app/layout.tsx to bring it back. */
+   Accent is the one colour that means "you can go here": links, the active
+   tab, the highlighted path. Ember marks an event: a threshold crossed, a
+   result. Nothing else is coloured. Light is warm paper; dark is a night
+   navy, chosen by the toggle in the masthead or by the OS. */
 :root {
   color-scheme: light;
 
-  --page: 255 255 255;
-  --ink: 20 20 20;
-  --body: 42 42 42;
-  --meta: 102 102 102;
-  --hair: 219 219 219;
-
-  --background: 0 0% 100%;
-  --foreground: 0 0% 8%;
-  --border: 0 0% 86%;
+  --page: 246 244 239;   /* #F6F4EF paper */
+  --ink: 14 26 43;       /* #0E1A2B navy ink */
+  --body: 38 46 58;
+  --meta: 88 96 108;
+  --hair: 218 213 202;
+  --accent: 30 78 140;   /* #1E4E8C */
+  --ember: 168 92 44;    /* #A85C2C */
 }
 
 .dark {
   color-scheme: dark;
 
-  --page: 10 10 10;
-  --ink: 245 245 245;
-  --body: 220 220 220;
-  --meta: 176 176 176;
-  --hair: 28 28 28;
-
-  --background: 0 0% 4%;
-  --foreground: 0 0% 96%;
-  --border: 0 0% 11%;
+  --page: 11 20 33;      /* #0B1421 */
+  --ink: 238 234 225;
+  --body: 210 208 202;
+  --meta: 150 158 171;
+  --hair: 36 49 68;
+  --accent: 132 172 226; /* #84ACE2 */
+  --ember: 222 160 108;  /* #DEA06C */
 }
 
 @layer base {
   * {
-    @apply border-border;
+    border-color: rgb(var(--hair));
   }
 
   html {
@@ -71,6 +69,16 @@
     text-decoration-thickness: 1px;
     text-underline-offset: 0.18em;
     text-decoration-color: currentColor;
+  }
+
+  ::selection {
+    background: rgb(var(--accent) / 0.18);
+  }
+
+  :focus-visible {
+    outline: 2px solid rgb(var(--accent));
+    outline-offset: 3px;
+    border-radius: 2px;
   }
 
   /* Dates and figures align in columns. */
