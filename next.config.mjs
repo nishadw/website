@@ -25,6 +25,10 @@ const nextConfig = {
       // private stock-forecasting repo and is published from there. Not permanent: the host may move again.
       { source: '/stocks', destination: 'https://nishadw.github.io/stock-forecasting/stocks/', permanent: false },
       { source: '/stocks/:path*', destination: 'https://nishadw.github.io/stock-forecasting/stocks/', permanent: false },
+      // /jobs is the open-roles page from the job-crawler repo, rebuilt after each daily digest and
+      // published to GitHub Pages from there. Job postings only. Not permanent: the host may move.
+      { source: '/jobs', destination: 'https://nishadw.github.io/job-crawler/', permanent: false },
+      { source: '/jobs/:path*', destination: 'https://nishadw.github.io/job-crawler/', permanent: false },
     ]
   },
   async rewrites() {
