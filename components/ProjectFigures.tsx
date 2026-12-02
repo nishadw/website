@@ -93,7 +93,7 @@ function Plate({
       </svg>
 
       <figcaption className="mt-2.5 flex items-start justify-between gap-4">
-        <span className="relative block flex-1 h-[62px] text-[15px] leading-[1.35] text-body italic">
+        <span className="relative block flex-1 h-[62px] prose-serif text-[15px] leading-[1.35] text-body italic">
           {scenes.map((s, i) => (
             <span key={i} className={`absolute inset-0 fig-anim a-s${i + 1}`}>
               {s.caption}

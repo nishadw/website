@@ -1,17 +1,13 @@
 import type { Config } from "tailwindcss"
 
-// One face for the whole site. Times New Roman is installed on macOS and
-// Windows; Tinos is metric-compatible and covers everything else.
-const serif = ['"Times New Roman"', "Tinos", "Times", "serif"]
-
 const config: Config = {
   darkMode: ["class"],
   content: ["./app/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}", "./lib/**/*.{ts,tsx}"],
   theme: {
     extend: {
       fontFamily: {
-        serif,
-        sans: serif,
+        sans: ["var(--font-sans)", "Helvetica", "Arial", "sans-serif"],
+        serif: ["var(--font-serif)", "Georgia", "serif"],
         mono: ["ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
       },
       colors: {

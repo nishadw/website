@@ -1,8 +1,13 @@
 import type { Metadata } from "next"
+import { DM_Sans, Source_Serif_4 } from "next/font/google"
 import "./globals.css"
 import { PHProvider, Themed } from './providers'
 import TopNav from '../components/TopNav'
 import { externalLinks } from '@/lib/links'
+
+// Self-hosted at build time by next/font: no request to Google at runtime.
+const sans = DM_Sans({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-sans", display: "swap" })
+const serif = Source_Serif_4({ subsets: ["latin"], weight: ["400"], style: ["normal", "italic"], variable: "--font-serif", display: "swap" })
 
 const SITE = "https://www.nishad.page"
 const DESCRIPTION = "Researcher and engineer \u2014 software, game theory, statistics, machine learning."
@@ -37,7 +42,7 @@ const personLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className={`${sans.variable} ${serif.variable}`} suppressHydrationWarning>
       <body className="bg-page text-body antialiased">
         <script
           type="application/ld+json"

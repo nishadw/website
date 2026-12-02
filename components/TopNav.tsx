@@ -14,16 +14,18 @@ export default function TopNav() {
   const pathname = usePathname()
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 h-12 border-b border-hair bg-page/90 backdrop-blur-sm">
+    <nav className="fixed top-0 left-0 right-0 z-50 h-12 bg-page/90 backdrop-blur-sm">
       <div className="h-full grid grid-cols-[1fr_auto_1fr] items-center gap-4 px-5 sm:px-8">
         <Link
           href="/"
-          className="justify-self-start text-[16px] sm:text-[18px] text-ink hover:underline whitespace-nowrap"
+          aria-label="Nishad Wajge, home"
+          className="justify-self-start text-[16px] sm:text-[18px] text-ink whitespace-nowrap"
         >
-          Nishad Wajge
+          <span className="sm:hidden">NW</span>
+          <span className="hidden sm:inline">Nishad Wajge</span>
         </Link>
 
-        <div className="justify-self-center flex items-center gap-5 sm:gap-7 text-[15px] sm:text-[17px] text-meta">
+        <div className="justify-self-center flex items-center gap-5 sm:gap-8 text-[15px] sm:text-[18px] text-meta">
           {navTabs.map((t) => (
             <Link
               key={t.href}
@@ -38,7 +40,7 @@ export default function TopNav() {
 
         {/* Off-site links drop out on narrow screens, where the home page and
             the footer carry them. The theme toggle stays at every width. */}
-        <div className="justify-self-end flex items-center gap-5 text-[17px] text-meta">
+        <div className="justify-self-end flex items-center gap-5 text-[14px] text-meta">
           {externalLinks.map((l) => (
             <a
               key={l.href}

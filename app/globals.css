@@ -1,8 +1,3 @@
-/* Tinos is metric-compatible with Times New Roman. Times itself is installed on
-   macOS and Windows and is used when present; Tinos covers Linux and Android so
-   the page sets identically everywhere. */
-@import url('https://fonts.googleapis.com/css2?family=Tinos:ital,wght@0,400;0,700;1,400;1,700&display=swap');
-
 @import './figures.css';
 @import './hero.css';
 
@@ -54,11 +49,13 @@
   body {
     background: rgb(var(--page));
     color: rgb(var(--body));
-    font-family: "Times New Roman", Tinos, Times, serif;
-    line-height: 1.62;
-    /* Serif stems are thinner than the sans this replaced; let the rasterizer
-       keep its weight rather than thinning it further. */
-    -webkit-font-smoothing: auto;
+    /* D. E. Shaw sets everything in Apercu at weight 400 and long prose in
+       Utopia. Both are commercial; DM Sans and Source Serif 4 are the nearest
+       free faces, loaded by next/font in app/layout.tsx. */
+    font-family: var(--font-sans), Helvetica, Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
 
@@ -105,9 +102,8 @@
 }
 
 @layer components {
-  /* A part title in a printed volume: small caps, opened up, on the baseline. */
-  .display-caps {
-    font-variant-caps: small-caps;
-    letter-spacing: 0.085em;
+  /* Long-form prose: the Utopia role in the Shaw system. */
+  .prose-serif {
+    font-family: var(--font-serif), Georgia, serif;
   }
 }

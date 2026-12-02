@@ -1,29 +1,27 @@
-/* Timing for components/FirstPassage.tsx. One cycle: the clip sweeps the
-   canvas left to right (time passing), the finished picture holds, fades, and
-   the next cycle starts on an empty frame. The cursor rides the clip's edge. */
-.fp-sweep {
-  animation: fp-sweep 12s linear infinite both;
+/* Timing for components/HeroField.tsx, one 16s cycle. The veil slides off
+   (the field is drawn, left to right, as time passes), the finished field
+   holds, fades, and the veil returns while it is invisible. Only transform
+   and opacity animate, so the browser never repaints the paths. */
+.hf-veil {
+  animation: hf-veil 16s linear infinite both;
 }
 
-.fp-cursor {
-  animation: fp-cursor 12s linear infinite both;
+.hf-field {
+  animation: hf-field 16s linear infinite both;
 }
 
-@keyframes fp-sweep {
-  0%   { clip-path: inset(0 100% 0 0); opacity: 1; }
-  62%  { clip-path: inset(0 0 0 0); opacity: 1; }
-  88%  { clip-path: inset(0 0 0 0); opacity: 1; }
-  96%  { clip-path: inset(0 0 0 0); opacity: 0; }
-  100% { clip-path: inset(0 100% 0 0); opacity: 0; }
+@keyframes hf-veil {
+  0%        { transform: translateX(0); }
+  60%       { transform: translateX(1440px); }
+  100%      { transform: translateX(1440px); }
 }
 
-@keyframes fp-cursor {
-  0%   { transform: translateX(0); opacity: 1; }
-  62%  { transform: translateX(520px); opacity: 1; }
-  66%, 100% { transform: translateX(520px); opacity: 0; }
+@keyframes hf-field {
+  0%, 84%   { opacity: 1; }
+  96%, 100% { opacity: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .fp-sweep { animation: none; }
-  .fp-cursor { display: none; }
+  .hf-veil  { display: none; }
+  .hf-field { animation: none; }
 }

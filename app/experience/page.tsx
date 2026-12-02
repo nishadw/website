@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import Footer from "@/components/Footer"
+import PageHeader from "@/components/PageHeader"
 import ProjectDetail from "@/components/ProjectDetail"
 import { allExperience, expName, type ExpEntry } from "@/lib/experience"
 import { projectById } from "@/lib/projects"
@@ -10,42 +11,40 @@ export const metadata: Metadata = {
     "Amazon Lab126, Amazon Leo, General Dynamics Information Technology, Booz Allen Hamilton, and the Internal Revenue Service.",
 }
 
-function ExperienceEntry({ exp }: { exp: ExpEntry }) {
-  // What a role actually produced belongs to the role. Where there is a
-  // write-up, it is set here rather than standing somewhere else as a second
-  // entry with the same contents.
+/* A ledger: the particulars (number, dates, place) in a narrow left column,
+   the work in the right. The left column is what a skimmer reads. */
+function ExperienceEntry({ exp, n }: { exp: ExpEntry; n: number }) {
+  // Where a role produced a write-up, it sits under the role rather than
+  // standing elsewhere as a second entry with the same contents.
   const project = exp.projectId ? projectById(exp.projectId) : undefined
 
   return (
-    <section id={exp.id} className="py-10 border-b border-hair last:border-0 scroll-mt-20">
-      <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 mb-4">
-        <div>
-          <h2 className="text-[22px] text-ink mb-0.5">{expName(exp)}</h2>
-          <p className="text-[18px] text-meta">{exp.role}</p>
+    <section id={exp.id} className="py-10 border-t border-hair scroll-mt-20">
+      <div className="grid md:grid-cols-[13rem_minmax(0,1fr)] gap-x-10 gap-y-3">
+        <div className="text-[14px] leading-[1.45] text-meta">
+          <span className="tnum">{String(n).padStart(2, "0")}</span>
+          <p className="tnum mt-3">{exp.period}</p>
+          {exp.location && <p>{exp.location}</p>}
         </div>
-        <span className="text-[16px] text-meta shrink-0 sm:text-right">
-          <span className="tnum">{exp.period}</span>
-          {exp.location && (
-            <>
-              <br />
-              {exp.location}
-            </>
-          )}
-        </span>
+
+        <div>
+          <h2 className="text-[26px] leading-[1.25] text-ink">{expName(exp)}</h2>
+          <p className="text-[17px] text-meta mt-1">{exp.role}</p>
+
+          <ul className="mt-5 space-y-3 max-w-[46rem]">
+            {exp.points.map((point, i) => (
+              <li key={i} className="prose-serif text-[18.5px] leading-[1.45] text-body pl-5 relative">
+                <span className="absolute left-0 text-meta" aria-hidden="true">–</span>
+                {point}
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
 
-      <ul className="space-y-2">
-        {exp.points.map((point, i) => (
-          <li key={i} className="flex items-start gap-3 text-[19px] leading-relaxed text-body">
-            <span className="text-meta shrink-0">·</span>
-            <span>{point}</span>
-          </li>
-        ))}
-      </ul>
-
       {project && (
-        <div className="mt-8 pt-8 border-t border-hair">
-          <p className="display-caps text-[15px] text-meta mb-5">How it works</p>
+        <div className="mt-10 md:ml-[calc(13rem+2.5rem)]">
+          <p className="text-[14px] text-meta mb-5">How it works</p>
           <ProjectDetail project={project} showContext={false} />
         </div>
       )}
@@ -55,19 +54,15 @@ function ExperienceEntry({ exp }: { exp: ExpEntry }) {
 
 export default function ExperiencePage() {
   return (
-    <div className="min-h-screen bg-page">
-      <div className="max-w-[1280px] mx-auto px-6 sm:px-12 pt-16 pb-28">
+    <div className="bg-page">
+      <div className="max-w-[1280px] mx-auto px-6 sm:px-12 pt-20 pb-28">
+        <PageHeader title="Experience" />
 
-        <div className="mb-4 pb-7 border-b border-ink">
-          <h1 className="display-caps text-[44px] text-ink">Experience</h1>
-        </div>
-
-        {allExperience.map((exp) => (
-          <ExperienceEntry key={exp.id} exp={exp} />
+        {allExperience.map((exp, i) => (
+          <ExperienceEntry key={exp.id} exp={exp} n={i + 1} />
         ))}
 
-        <Footer className="mt-8" />
-
+        <Footer className="mt-12" />
       </div>
     </div>
   )

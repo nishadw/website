@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import Footer from "@/components/Footer"
+import PageHeader from "@/components/PageHeader"
 import ProjectDetail from "@/components/ProjectDetail"
 import { researchProjects } from "@/lib/projects"
 import { allResearch } from "@/lib/research"
@@ -26,31 +27,32 @@ export const metadata: Metadata = {
 
 export default function ResearchPage() {
   return (
-    <div className="min-h-screen bg-page">
-      <div className="max-w-[1280px] mx-auto px-6 sm:px-12 pt-16 pb-28">
+    <div className="bg-page">
+      <div className="max-w-[1280px] mx-auto px-6 sm:px-12 pt-20 pb-28">
 
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(papersLd) }} />
 
-        <div className="mb-14 pb-7 border-b border-ink">
-          <h1 className="display-caps text-[44px] text-ink">Research</h1>
-          <p className="text-[19px] text-body leading-relaxed mt-4">
-            Papers and independent work on stochastic processes, game theory, and how models are
-            evaluated. Each diagram walks through the problem, the method, and the result. Work done
-            inside a role is written up under that role on{" "}
-            <Link href="/experience" className="text-accent hover:underline">
-              Experience
-            </Link>
-            .
-          </p>
-        </div>
+        <PageHeader
+          title="Research"
+          lead={
+            <>
+              Papers and independent work on stochastic processes, game theory, and how models are
+              evaluated. Work done inside a role is written up under that role on{" "}
+              <Link href="/experience" className="text-accent hover:underline">
+                Experience
+              </Link>
+              .
+            </>
+          }
+        />
 
         {researchProjects.map((p) => (
-          <section key={p.id} id={p.id} className="py-11 border-b border-hair scroll-mt-20">
+          <section key={p.id} id={p.id} className="py-12 border-t border-hair scroll-mt-20">
             <ProjectDetail project={p} />
           </section>
         ))}
 
-        <Footer className="mt-10" />
+        <Footer className="mt-12" />
 
       </div>
     </div>

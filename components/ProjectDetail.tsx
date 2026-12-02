@@ -43,16 +43,16 @@ export default function ProjectDetail({
       {Figure && <Figure />}
 
       <div>
-        <h3 className="text-[26px] text-ink leading-snug mb-1">{projectTitle(project)}</h3>
-        {showContext && <p className="text-[16px] text-meta mb-5">{project.context}</p>}
+        <h3 className="text-[26px] leading-[1.25] text-ink mb-2">{projectTitle(project)}</h3>
+        {showContext && <p className="text-[14px] text-meta mb-5">{project.context}</p>}
 
-        <p className={`text-[19px] leading-relaxed text-body mb-5 ${showContext ? "" : "mt-3"}`}>
+        <p className={`prose-serif text-[18.5px] leading-[1.45] text-body mb-5 max-w-[46rem] ${showContext ? "" : "mt-3"}`}>
           {project.blurb}
         </p>
 
-        <p className="text-[16px] text-meta mb-4">{project.keywords.join(" · ")}</p>
+        <p className="text-[14px] text-meta mb-5">{project.keywords.join(" · ")}</p>
 
-        <div className="flex flex-wrap items-baseline gap-x-6 gap-y-2 text-[17px]">
+        <div className="flex flex-wrap items-baseline gap-x-6 gap-y-2 text-[16px]">
           {project.links.map((l) => {
             const offsite = l.href.startsWith("http")
             return (
@@ -66,7 +66,7 @@ export default function ProjectDetail({
               </a>
             )
           })}
-          {project.note && <span className="text-[16px] text-meta italic">{project.note}</span>}
+          {project.note && <span className="text-[14px] text-meta">{project.note}</span>}
         </div>
       </div>
     </div>
