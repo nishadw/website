@@ -16,3 +16,24 @@ export function gauss(r: () => number) {
   while (!u) u = r()
   return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * r())
 }
+
+/* A random curve that repeats exactly every `period` units of x, built as a
+ * sum of Fourier modes with Gaussian coefficients. The mode amplitudes set the
+ * character: 1/k is Brownian-like, 1/sqrt(θ² + k²) is Ornstein–Uhlenbeck-like
+ * (flat at low frequency, so it wanders less). Periodicity is what lets a
+ * field scroll forever without a seam. */
+export function periodicCurve(
+  r: () => number,
+  period: number,
+  amp: (k: number) => number,
+  modes = 140
+): (x: number) => number {
+  const a = Array.from({ length: modes }, (_, i) => amp(i + 1) * gauss(r))
+  const b = Array.from({ length: modes }, (_, i) => amp(i + 1) * gauss(r))
+  return (x) => {
+    let y = 0
+    const w = (2 * Math.PI * x) / period
+    for (let k = 1; k <= modes; k++) y += a[k - 1] * Math.cos(k * w) + b[k - 1] * Math.sin(k * w)
+    return y
+  }
+}
