@@ -78,7 +78,7 @@ export default function FirstPassage({ className = "" }: { className?: string })
     >
       {/* Threshold and time axis: the fixed frame. */}
       <line x1={X0} x2={END} y1={THRESHOLD} y2={THRESHOLD} className="stroke-ember" strokeWidth="1" strokeDasharray="4 4" />
-      <text x={END} y={THRESHOLD - 9} textAnchor="end" className="fill-ember text-[12px] italic">
+      <text x={END} y={THRESHOLD - 9} textAnchor="end" className="fill-meta text-[12px] italic">
         threshold
       </text>
       <line x1={X0} x2={END} y1={AXIS} y2={AXIS} className="stroke-meta" strokeWidth="1" />

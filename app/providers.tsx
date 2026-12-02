@@ -58,10 +58,10 @@ export function PHProvider({ children }: { children: React.ReactNode }) {
 }
 
 // Writes `class="dark"` (or nothing) on <html>; the palette in globals.css keys
-// off it. Follows the OS until the visitor picks one with the masthead toggle.
+// off it. Dark (charcoal) unless the visitor picks light with the masthead toggle.
 export function Themed({ children }: { children: React.ReactNode }) {
   return (
-    <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
+    <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false} disableTransitionOnChange>
       {children}
     </ThemeProvider>
   )
