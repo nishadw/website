@@ -2,14 +2,12 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { navTabs, externalLinks } from "@/lib/links"
+import { navTabs } from "@/lib/links"
 import ThemeToggle from "@/components/ThemeToggle"
 
-// A three-zone masthead: the name at the left, the page tabs centred, the
-// off-site links held to the right. The tabs and the links are deliberately
-// kept apart, so a tab is never mistaken for something that leaves the site.
-// The outer columns are equal-width, which is what keeps the tabs on the
-// centre line whatever the name's width happens to be.
+// The masthead: the name at the left, the page tabs centred, the theme toggle
+// at the right. Off-site links live on the home page and in the footer. The
+// outer columns are equal-width, which keeps the tabs on the centre line.
 export default function TopNav() {
   const pathname = usePathname()
 
@@ -38,20 +36,7 @@ export default function TopNav() {
           ))}
         </div>
 
-        {/* Off-site links drop out on narrow screens, where the home page and
-            the footer carry them. The theme toggle stays at every width. */}
-        <div className="justify-self-end flex items-center gap-5 text-[14px] text-meta">
-          {externalLinks.map((l) => (
-            <a
-              key={l.href}
-              href={l.href}
-              target="_blank"
-              rel="noreferrer"
-              className="hidden md:inline hover:text-ink hover:underline"
-            >
-              {l.label}
-            </a>
-          ))}
+        <div className="justify-self-end flex items-center">
           <ThemeToggle />
         </div>
       </div>
