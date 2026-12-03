@@ -2,8 +2,9 @@
 
 import { useState } from "react"
 
-/* Pauses every moving thing on the page: CSS animations through a root
-   attribute (see app/hero.css), SMIL animations through each SVG's own clock.
+/* Pauses every moving thing on the page: the home field's canvas loop reads
+   a root attribute (see components/fields/useCanvasLoop.ts), and SVG
+   animations stop on their own clocks.
    Anything that moves for more than five seconds needs a control like this
    (WCAG 2.2.2). */
 export default function MotionToggle({ className = "" }: { className?: string }) {

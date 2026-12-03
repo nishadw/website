@@ -3,10 +3,8 @@ import CopyEmail from "@/components/CopyEmail"
 import MotionToggle from "@/components/MotionToggle"
 import { externalLinks } from "@/lib/links"
 
-// The name, one line, the proof, the links, over a field. The home page and
-// the /lab comparison both render this, so a candidate field is judged in
-// the layout it would actually ship in.
-export default function HomeHero({ field, tag }: { field: ReactNode; tag?: ReactNode }) {
+// The name, one line, the proof, the links, over a field.
+export default function HomeHero({ field }: { field: ReactNode }) {
   return (
     <section className="relative h-[calc(100svh-3rem)] min-h-[520px] overflow-hidden bg-page">
       {/* Full height only on landscape screens, where the text sits in empty sky
@@ -38,7 +36,6 @@ export default function HomeHero({ field, tag }: { field: ReactNode; tag?: React
         </p>
       </div>
 
-      {tag && <div className="absolute left-6 sm:left-12 bottom-6 text-[14px] text-meta">{tag}</div>}
       <MotionToggle className="absolute right-6 sm:right-12 bottom-6" />
     </section>
   )

@@ -2,7 +2,7 @@
 
 import { clearOfText, useCanvasLoop, type Frame } from "./useCanvasLoop"
 
-/* I · The drawdown paper, running. Portfolio paths launch from "today" at the
+/* The home page field: the drawdown paper, running. Portfolio paths launch from "today" at the
  * left edge, one every 0.7 s, and run forward under a learned drift and
  * diffusion:
  *   dV = μθ(V) dt + σθ(V) dW,   μθ(v) = 0.04 + 0.06·tanh v,
