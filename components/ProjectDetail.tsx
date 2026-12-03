@@ -2,7 +2,6 @@ import type { FC } from "react"
 import { projectTitle, type Project } from "@/lib/projects"
 import {
   FigFirstPassage,
-  FigPositioning,
   FigDifficulty,
   FigMatchPlay,
   FigTriage,
@@ -12,14 +11,12 @@ import {
 // file so lib/projects.ts stays free of JSX and can be read on the server.
 const figures: Record<string, FC> = {
   "first-passage": FigFirstPassage,
-  positioning: FigPositioning,
   difficulty: FigDifficulty,
   "match-play": FigMatchPlay,
   triage: FigTriage,
 }
 
-/* The plate and the write-up, as one block: on /research, and for the
- * independent project on /interests. */
+/* The plate and the write-up, as one block, on /research. */
 export default function ProjectDetail({
   project,
   // Where a section heading already carries the context, it is not repeated.

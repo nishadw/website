@@ -17,7 +17,6 @@ export type Paper = {
   // Volume, issue and pages, as a citation would set them.
   details?: string
   doi?: string
-  bibtex?: string
 }
 
 export const SELF = "Nishad Wajge"
@@ -56,16 +55,6 @@ export const allResearch: Paper[] = [
       "Should sports professionals consider their adversary’s strategy? A case study of match play in golf",
     details: "40(4), 2005–2029",
     doi: "10.1007/s00180-024-01555-5",
-    bibtex: `@article{wajge2024matchplay,
-  title   = {Should sports professionals consider their adversary's strategy? A case study of match play in golf},
-  author  = {Wajge, Nishad and Stauffer, Gautier},
-  journal = {Computational Statistics},
-  volume  = {40},
-  number  = {4},
-  pages   = {2005--2029},
-  year    = {2024},
-  doi     = {10.1007/s00180-024-01555-5}
-}`,
   },
   {
     id: "triage",
@@ -78,16 +67,6 @@ export const allResearch: Paper[] = [
     authors: ["Patrick Ting", "Aayaan Sahu", "Nishad Wajge", "Vineet Rao", "Hiresh Poosarla", "Phil Mui"],
     details: "7(1), 024",
     doi: "10.29328/journal.abse.1001022",
-    bibtex: `@article{ting2023triage,
-  title   = {Using Model Classification to Detect Bias in Hospital Triaging},
-  author  = {Ting, Patrick and Sahu, Aayaan and Wajge, Nishad and Rao, Vineet and Poosarla, Hiresh and Mui, Phil},
-  journal = {Annals of Biomedical Science and Engineering},
-  volume  = {7},
-  number  = {1},
-  pages   = {024},
-  year    = {2023},
-  doi     = {10.29328/journal.abse.1001022}
-}`,
   },
 ]
 

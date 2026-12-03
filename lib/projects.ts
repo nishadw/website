@@ -43,16 +43,6 @@ export const allProjects: Project[] = [
     note: "Code to follow.",
   },
   {
-    id: "positioning",
-    title: "Predicting Institutional Positioning from 13F Filings",
-    short: "Institutional positioning",
-    context: "Personal project · 2026",
-    blurb:
-      "Large institutions disclose what they hold once a quarter, and everyone reads it late. This takes the filings as they land, scores how much conviction each move carries, and names the positions a book is likely to open next.",
-    keywords: ["sequence forecasting", "simplex projection", "gradient boosting", "conviction scoring"],
-    links: [{ label: "Repository", href: "https://github.com/nishadw/13f-positioning" }],
-  },
-  {
     id: "difficulty",
     researchId: "difficulty",
     short: "Difficulty calibration",
@@ -106,6 +96,5 @@ export const allProjects: Project[] = [
 // second thing with the same contents. What is left is work done on no one's
 // payroll, which is its own category and worth saying so.
 export const researchProjects = allProjects.filter((p) => p.researchId)
-export const independentProjects = allProjects.filter((p) => !p.researchId)
 
 export const projectById = (id: string) => allProjects.find((p) => p.id === id)
