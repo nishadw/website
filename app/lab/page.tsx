@@ -1,10 +1,8 @@
 import type { Metadata } from "next"
 import HeroField from "@/components/HeroField"
 import HomeHero from "@/components/HomeHero"
-import DenoiseField from "@/components/fields/DenoiseField"
-import FlowField from "@/components/fields/FlowField"
-import LangevinField from "@/components/fields/LangevinField"
-import ScrollField from "@/components/fields/ScrollField"
+import SdeLiveField from "@/components/fields/SdeLiveField"
+import WorkDenoiseField from "@/components/fields/WorkDenoiseField"
 
 // A private comparison of candidate home-page fields, each in the real home
 // layout. Not linked, not indexed; delete once one is chosen.
@@ -14,11 +12,9 @@ export const metadata: Metadata = {
 }
 
 const options = [
-  { key: "A", name: "Neural SDE fan", field: <HeroField /> },
-  { key: "C", name: "River: mean-reverting paths", field: <ScrollField variant="river" /> },
-  { key: "E", name: "Learned flow field", field: <FlowField /> },
-  { key: "F", name: "Langevin descent on a loss landscape", field: <LangevinField /> },
-  { key: "G", name: "Diffusion model: noise to shape and back", field: <DenoiseField /> },
+  { key: "A", name: "Neural SDE fan (current)", field: <HeroField /> },
+  { key: "H", name: "Diffusion model drawing the work", field: <WorkDenoiseField /> },
+  { key: "I", name: "Neural SDE, live: drawdown and first-passage density", field: <SdeLiveField /> },
 ]
 
 export default function LabPage() {

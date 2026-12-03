@@ -30,19 +30,3 @@
 :root[data-motion-paused] .hero-anim {
   animation-play-state: paused;
 }
-
-/* components/fields/ScrollField.tsx: one screen width per cycle, forever. */
-.sf-scroll {
-  animation: sf-scroll 70s linear infinite;
-}
-.sf-scroll.sf-slow {
-  animation-duration: 110s;
-}
-@keyframes sf-scroll {
-  from { transform: translateX(0); }
-  to   { transform: translateX(-1440px); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .sf-scroll { animation: none; }
-}
