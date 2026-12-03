@@ -1,18 +1,23 @@
 "use client"
 
 import Link from "next/link"
+import { useRef } from "react"
 import { usePathname } from "next/navigation"
 import { navTabs } from "@/lib/links"
+import NavDiffusion from "@/components/NavDiffusion"
 import ThemeToggle from "@/components/ThemeToggle"
 
-// The masthead: the name at the left, the page tabs centred, Login (the desk's
+// The masthead: the name at the left, the page tabs centred (the current one
+// marked by a blue dot, see NavDiffusion), Login (the desk's
 // door) and the theme toggle at the right. Off-site links live on the home page and in the footer. The
 // outer columns are equal-width, which keeps the tabs on the centre line.
 export default function TopNav() {
   const pathname = usePathname()
+  const navRef = useRef<HTMLElement>(null)
+  const tabs = useRef(new Map<string, HTMLElement>())
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 h-12 bg-page/90 backdrop-blur-sm">
+    <nav ref={navRef} className="fixed top-0 left-0 right-0 z-50 h-12 bg-page/90 backdrop-blur-sm">
       <div className="h-full grid grid-cols-[1fr_auto_1fr] items-center gap-2 sm:gap-4 px-5 sm:px-8">
         <Link
           href="/"
@@ -28,8 +33,12 @@ export default function TopNav() {
             <Link
               key={t.href}
               href={t.href}
+              ref={(el) => {
+                if (el) tabs.current.set(t.href, el)
+                else tabs.current.delete(t.href)
+              }}
               aria-current={pathname === t.href ? "page" : undefined}
-              className={`whitespace-nowrap hover:text-ink hover:underline ${pathname === t.href ? "text-accent underline" : ""}`}
+              className={`whitespace-nowrap hover:text-ink hover:underline ${pathname === t.href ? "text-ink" : ""}`}
             >
               {t.label}
             </Link>
@@ -53,6 +62,9 @@ export default function TopNav() {
           <ThemeToggle />
         </div>
       </div>
+
+      {/* The current-tab dot and the random-walk loading bar. */}
+      <NavDiffusion pathname={pathname} navRef={navRef} tabs={tabs} />
     </nav>
   )
 }
