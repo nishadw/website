@@ -5,15 +5,15 @@ import { usePathname } from "next/navigation"
 import { navTabs } from "@/lib/links"
 import ThemeToggle from "@/components/ThemeToggle"
 
-// The masthead: the name at the left, the page tabs centred, the theme toggle
-// at the right. Off-site links live on the home page and in the footer. The
+// The masthead: the name at the left, the page tabs centred, Login (the desk's
+// door) and the theme toggle at the right. Off-site links live on the home page and in the footer. The
 // outer columns are equal-width, which keeps the tabs on the centre line.
 export default function TopNav() {
   const pathname = usePathname()
 
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 h-12 bg-page/90 backdrop-blur-sm">
-      <div className="h-full grid grid-cols-[1fr_auto_1fr] items-center gap-4 px-5 sm:px-8">
+      <div className="h-full grid grid-cols-[1fr_auto_1fr] items-center gap-2 sm:gap-4 px-5 sm:px-8">
         <Link
           href="/"
           aria-label="Nishad Wajge, home"
@@ -23,7 +23,7 @@ export default function TopNav() {
           <span className="hidden sm:inline">Nishad Wajge</span>
         </Link>
 
-        <div className="justify-self-center flex items-center gap-5 sm:gap-8 text-[15px] sm:text-[18px] text-meta">
+        <div className="justify-self-center flex items-center gap-4 sm:gap-8 text-[15px] sm:text-[18px] text-meta">
           {navTabs.map((t) => (
             <Link
               key={t.href}
@@ -36,7 +36,20 @@ export default function TopNav() {
           ))}
         </div>
 
-        <div className="justify-self-end flex items-center">
+        <div className="justify-self-end flex items-center gap-2 sm:gap-6">
+          {/* The desk's door: /stocks redirects to its page, and #login focuses its passkey button. */}
+          <a
+            href="/stocks#login"
+            aria-label="Login"
+            className="whitespace-nowrap text-[16px] text-meta hover:text-ink hover:underline"
+          >
+            {/* a lock on phones, where the bar has no room for the word */}
+            <svg className="sm:hidden" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.3" aria-hidden="true">
+              <rect x="3" y="7" width="10" height="7" rx="1" />
+              <path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" />
+            </svg>
+            <span className="hidden sm:inline">Login</span>
+          </a>
           <ThemeToggle />
         </div>
       </div>
