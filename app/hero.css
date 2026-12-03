@@ -43,17 +43,6 @@
   to   { transform: translateX(-1440px); }
 }
 
-/* components/fields/RidgeField.tsx: the veil drops to reveal the ridges in
-   time order, back to front, then the field holds and fades (hf-field). */
-.rf-veil {
-  animation: rf-veil 16s linear infinite both;
-}
-@keyframes rf-veil {
-  0%        { transform: translateY(230px); }
-  60%, 100% { transform: translateY(760px); }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .sf-scroll { animation: none; }
-  .rf-veil   { display: none; }
 }
