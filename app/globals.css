@@ -1,52 +1,44 @@
-/* Tinos is metric-compatible with Times New Roman. Times itself is installed on
-   macOS and Windows and is used when present; Tinos covers Linux and Android so
-   the page sets identically everywhere. */
-@import url('https://fonts.googleapis.com/css2?family=Tinos:ital,wght@0,400;0,700;1,400;1,700&display=swap');
-
 @import './figures.css';
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* One palette, two themes. Four text/surface roles plus one hairline.
+/* The D. E. Shaw palette: charcoal, white, two greys, one electric blue.
    Values are space-separated RGB so Tailwind's `/opacity` modifiers work:
-   text-ink - text-body - text-meta - bg-page - border-hair
+   bg-page - text-ink - text-body - text-meta - border-hair - text-accent - text-ember
 
-   The page is locked to light in app/providers.tsx. The dark palette below is
-   kept intact and unused: delete `forcedTheme` there and remount ThemeToggle in
-   app/layout.tsx to bring it back. */
+   `ember` is the brand blue itself, #1E52F3, for marks: dots, ticks, the
+   threshold. `accent` is the blue used for link text. On white the brand blue
+   reads (5.9:1); on charcoal it does not (2.6:1), so dark links take a lighter
+   tint of it (5.1:1). Dark is the default; the masthead toggle offers light. */
 :root {
   color-scheme: light;
 
   --page: 255 255 255;
-  --ink: 20 20 20;
-  --body: 42 42 42;
-  --meta: 102 102 102;
-  --hair: 219 219 219;
-
-  --background: 0 0% 100%;
-  --foreground: 0 0% 8%;
-  --border: 0 0% 86%;
+  --ink: 37 37 37;       /* #252525 */
+  --body: 37 37 37;
+  --meta: 118 118 118;   /* #767676, the lightest grey that reads on white */
+  --hair: 236 236 236;   /* #ECECEC */
+  --accent: 30 82 243;   /* #1E52F3 */
+  --ember: 30 82 243;
 }
 
 .dark {
   color-scheme: dark;
 
-  --page: 10 10 10;
-  --ink: 245 245 245;
-  --body: 220 220 220;
-  --meta: 176 176 176;
-  --hair: 28 28 28;
-
-  --background: 0 0% 4%;
-  --foreground: 0 0% 96%;
-  --border: 0 0% 11%;
+  --page: 37 37 37;      /* #252525 */
+  --ink: 255 255 255;
+  --body: 221 221 221;
+  --meta: 153 153 153;   /* #999 */
+  --hair: 64 64 64;
+  --accent: 107 143 255; /* #6B8FFF */
+  --ember: 30 82 243;    /* #1E52F3 */
 }
 
 @layer base {
   * {
-    @apply border-border;
+    border-color: rgb(var(--hair));
   }
 
   html {
@@ -56,11 +48,13 @@
   body {
     background: rgb(var(--page));
     color: rgb(var(--body));
-    font-family: "Times New Roman", Tinos, Times, serif;
-    line-height: 1.62;
-    /* Serif stems are thinner than the sans this replaced; let the rasterizer
-       keep its weight rather than thinning it further. */
-    -webkit-font-smoothing: auto;
+    /* D. E. Shaw sets everything in Apercu at weight 400 and long prose in
+       Utopia. Both are commercial; DM Sans and Source Serif 4 are the nearest
+       free faces, loaded by next/font in app/layout.tsx. */
+    font-family: var(--font-sans), Helvetica, Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
 
@@ -71,6 +65,16 @@
     text-decoration-thickness: 1px;
     text-underline-offset: 0.18em;
     text-decoration-color: currentColor;
+  }
+
+  ::selection {
+    background: rgb(var(--accent) / 0.18);
+  }
+
+  :focus-visible {
+    outline: 2px solid rgb(var(--accent));
+    outline-offset: 3px;
+    border-radius: 2px;
   }
 
   /* Dates and figures align in columns. */
@@ -97,9 +101,8 @@
 }
 
 @layer components {
-  /* A part title in a printed volume: small caps, opened up, on the baseline. */
-  .display-caps {
-    font-variant-caps: small-caps;
-    letter-spacing: 0.085em;
+  /* Long-form prose: the Utopia role in the Shaw system. */
+  .prose-serif {
+    font-family: var(--font-serif), Georgia, serif;
   }
 }

@@ -2,12 +2,6 @@ import { withPostHogConfig } from '@posthog/nextjs-config'
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  eslint: {
-    ignoreDuringBuilds: true,
-  },
-  typescript: {
-    ignoreBuildErrors: true,
-  },
   images: {
     unoptimized: true,
   },
@@ -19,6 +13,8 @@ const nextConfig = {
   async redirects() {
     return [
       { source: '/projects', destination: '/research', permanent: true },
+      // The Interests page lived at /now until December 2026.
+      { source: '/now', destination: '/interests', permanent: true },
       // /stocks moved to GitHub Pages on 2026-11-17 and its files were removed from this repository.
       // They were a password gate plus an AES-GCM payload, and this repo is PUBLIC, so the encrypted
       // file was downloadable by anyone and could be attacked offline at leisure. It now lives in the

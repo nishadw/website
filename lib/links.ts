@@ -12,5 +12,5 @@ export const externalLinks: ExternalLink[] = [
 export const navTabs: ExternalLink[] = [
   { label: "Experience", href: "/experience" },
   { label: "Research", href: "/research" },
-  { label: "Interests", href: "/now" },
+  { label: "Interests", href: "/interests" },
 ]

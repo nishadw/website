@@ -18,11 +18,11 @@ export default function Error({
 
   return (
     <div className="max-w-[960px] mx-auto px-8 pt-20 pb-32">
-      <h1 className="text-[28px] font-medium text-ink mb-4">Something broke.</h1>
+      <h1 className="text-[36px] leading-[1.25] text-ink mb-4">Something broke.</h1>
       <button
         type="button"
         onClick={reset}
-        className="text-[17px] text-meta hover:text-ink transition-colors underline underline-offset-4"
+        className="text-[16px] text-accent hover:underline"
       >
         Try again
       </button>

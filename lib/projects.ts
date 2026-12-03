@@ -20,10 +20,6 @@ export type Project = {
   // work is made of, and a framework list tells them nothing they want.
   keywords: string[]
   links: ProjectLink[]
-  // Several of these are the work behind a role, not a side project. When set,
-  // the entry links to that role on /experience rather than standing apart
-  // from it, so the same work is never counted twice.
-  experienceId?: string
   // Why there is no repository link, when there is none.
   note?: string
 }
@@ -38,36 +34,13 @@ export const allProjects: Project[] = [
   {
     id: "first-passage",
     researchId: "first-passage",
-    short: "First-passage likelihoods",
+    short: "Drawdown risk",
     context: "First author · in preparation",
     blurb:
-      "An avocado is photographed every few days until it spoils. From those few looks, predict the day it turns, with an interval you can plan against. The hidden state is a diffusion; spoilage is the moment it first crosses a line, solved exactly rather than simulated.",
-    keywords: ["neural SDEs", "first-passage times", "Fokker–Planck equations", "interval censoring"],
-    links: [{ label: "Repository", href: "https://github.com/nishadw/produce-sde" }],
-  },
-  {
-    id: "space-sustainability",
-    title: "Time-Series Forecasting of Space Policy Attention",
-    short: "Policy attention forecasting",
-    context: "Amazon Leo · 2026",
-    blurb:
-      "Orbit is getting crowded, and the arguments about it start in writing long before they reach policy. This reads six years of what the field published and forecasts which concerns are gathering and which are dying out, so a team sees a debate forming instead of reacting to one.",
-    keywords: ["time-series forecasting", "natural-language inference", "topic modeling", "signal extraction"],
+      "The risk a portfolio manager answers for is a drawdown: a fall from the peak deep enough to force a decision. This learns a portfolio's drift and diffusion as a neural SDE and forecasts drawdown risk as a first-passage probability, the chance the limit is breached by each horizon.",
+    keywords: ["neural SDEs", "first-passage probabilities", "drawdown risk"],
     links: [],
-    experienceId: "amazon-leo",
-    note: "Private repository.",
-  },
-  {
-    id: "atak",
-    title: "Adversarially Hardened On-Device Vision Cascade",
-    short: "On-device vision cascade",
-    context: "General Dynamics Information Technology · ATAK · 2025",
-    blurb:
-      "Someone in the field points a camera at something and needs to know what it is now, with no signal and no server. Three models answer in turn, each taking only what the one before it could not settle, and all three are trained to fail predictably when the input is meant to deceive.",
-    keywords: ["cascaded inference", "adversarial robustness", "on-device vision", "quantization"],
-    links: [],
-    experienceId: "gdit",
-    note: "Private repository.",
+    note: "Code to follow.",
   },
   {
     id: "positioning",
@@ -114,7 +87,7 @@ export const allProjects: Project[] = [
     id: "triage",
     researchId: "triage",
     short: "Implicit bias in triage",
-    context: "Co-author · Annals of Biomedical Science and Engineering, 2023 · JUST Health, Stanford School of Medicine, 2022",
+    context: "Co-author · Annals of Biomedical Science and Engineering, 2023 · also in JUST Health, Stanford School of Medicine, 2022",
     blurb:
       "Who gets admitted at the emergency room door, and what actually decided it. At the same severity, patients on federally run insurance were admitted less often than those on private plans. Language, against expectation, was not a barrier.",
     keywords: ["Shapley attribution", "game-theoretic interpretability", "ensemble classification"],
@@ -133,7 +106,6 @@ export const allProjects: Project[] = [
 // second thing with the same contents. What is left is work done on no one's
 // payroll, which is its own category and worth saying so.
 export const researchProjects = allProjects.filter((p) => p.researchId)
-export const roleProjects = allProjects.filter((p) => p.experienceId)
-export const independentProjects = allProjects.filter((p) => !p.researchId && !p.experienceId)
+export const independentProjects = allProjects.filter((p) => !p.researchId)
 
 export const projectById = (id: string) => allProjects.find((p) => p.id === id)
