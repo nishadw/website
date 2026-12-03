@@ -1,0 +1,32 @@
+/* Timing for components/HeroField.tsx, one 16s cycle. The veil slides off
+   (the field is drawn, left to right, as time passes), the finished field
+   holds, fades, and the veil returns while it is invisible. Only transform
+   and opacity animate, so the browser never repaints the paths. */
+.hf-veil {
+  animation: hf-veil 16s linear infinite both;
+}
+
+.hf-field {
+  animation: hf-field 16s linear infinite both;
+}
+
+@keyframes hf-veil {
+  0%        { transform: translateX(0); }
+  60%       { transform: translateX(1440px); }
+  100%      { transform: translateX(1440px); }
+}
+
+@keyframes hf-field {
+  0%, 84%   { opacity: 1; }
+  96%, 100% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hf-veil  { display: none; }
+  .hf-field { animation: none; }
+}
+
+/* The Pause control (components/MotionToggle.tsx) sets this attribute. */
+:root[data-motion-paused] .hero-anim {
+  animation-play-state: paused;
+}
