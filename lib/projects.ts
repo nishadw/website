@@ -44,13 +44,14 @@ export const allProjects: Project[] = [
   },
   {
     id: "positioning",
-    title: "Predicting Institutional Positioning from 13F Filings",
-    short: "Institutional positioning",
+    title: "Norman: A Point-in-Time Research Desk",
+    short: "Research desk",
     context: "Personal project · 2026",
     blurb:
-      "Large institutions disclose what they hold once a quarter, and everyone reads it late. This takes the filings as they land, scores how much conviction each move carries, and names the positions a book is likely to open next.",
-    keywords: ["sequence forecasting", "simplex projection", "gradient boosting", "conviction scoring"],
-    links: [{ label: "Repository", href: "https://github.com/nishadw/13f-positioning" }],
+      "Public disclosures, from 13F holdings and insider trades to quarterly filings, congressional trades and macro series, land in one store where every row carries the moment it became public, so nothing reads the future. From it come a weekly research update, a score for every name, and market forecasts logged before the outcome. Every test is pre-registered and scored once. It recommends; it never trades.",
+    keywords: ["point-in-time data", "pre-registered tests", "forecast calibration", "13F and insider filings"],
+    links: [],
+    note: "Private repository."
   },
   {
     id: "difficulty",

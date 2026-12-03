@@ -211,135 +211,132 @@ export function FigFirstPassage() {
 }
 
 /* ═══════════════════════════════════════════════════════════════════════
-   4 · Institutional positioning
-       Six parsed positions become six signed weight changes, then the six
-       names the model expects to appear next quarter.
-   ═══════════════════════════════════════════════════════════════════════ */
+    4 · Norman, a point-in-time research desk
+        Four public filings flow into a store that stamps each row with the
+        moment it became public; on a timeline, a backtest reads only what
+        sits left of its as-of cursor; the same four marks become forecasts
+        on a calibration plot, logged before their outcomes.
+    ═══════════════════════════════════════════════════════════════════════ */
 
-const TOK_X = [254, 282, 310, 254, 282, 310]
-const TOK_Y = [84, 84, 84, 108, 108, 108]
-const DELTA = [52, -32, 66, -22, 58, -38]
-const RANK_W = [120, 98, 76, 58, 42, 28]
+const DOCS = ["13F", "Form 4", "8-K", "FRED"]
+// Drawn at the left in panel one: 40 × 24 boxes stacked down the column.
+const DOC_X = 26
+const DOC_Y = (i: number) => 42 + i * 34
+// Panel two: marks on the timeline. Panel three: points on the calibration plot.
+const ON_LINE = [70, 128, 186, 244]
+const CAL = [
+  [104, 146],
+  [150, 122],
+  [206, 92],
+  [258, 66],
+]
 
 export function FigPositioning() {
-  const ZERO = 112
   return (
     <Plate
-      label="Three panels. Quarterly filings from twelve institutions parsed off EDGAR into positions. The same positions become signed weight changes above and below a zero line. They then become the ranked set of names the model expects each book to open next quarter, beside a conviction gauge."
-      carriers={TOK_X.map((x, i) => {
-        const up = DELTA[i] > 0
-        const h = Math.abs(DELTA[i])
-        const barX = 48 + i * 48
-        const barCy = up ? ZERO - h / 2 : ZERO + h / 2
-        const rankCx = 204 + RANK_W[i] / 2
-        const rankCy = 62 + i * 22
+      label="Three panels. Four kinds of public filing flow into a point-in-time store that stamps each row with when it became public. On a timeline, each filing becomes available at the next market open, and a backtest reads only what lies before its as-of cursor. The four marks become forecasts on a calibration plot, close to the diagonal, logged before their outcomes."
+      carriers={DOCS.map((d, i) => {
+        const cx = DOC_X + 20
+        const cy = DOC_Y(i) + 12
         return (
           <g
-            key={i}
+            key={d}
             className="fig-anim a-morph"
             style={morph(
-              { x: barX - x, y: barCy - TOK_Y[i], sx: 24 / 14, sy: h / 14 },
-              { x: rankCx - x, y: rankCy - TOK_Y[i], sx: RANK_W[i] / 14, sy: 9 / 14 }
+              { x: ON_LINE[i] - cx, y: 108 - cy, s: 0.55 },
+              { x: CAL[i][0] - cx, y: CAL[i][1] - cy, s: 0.22 }
             )}
           >
-            <rect x={x - 7} y={TOK_Y[i] - 7} width="14" height="14" className={up ? "fill-ink" : "fill-meta"} />
+            <rect
+              x={DOC_X}
+              y={DOC_Y(i)}
+              width="40"
+              height="24"
+              strokeWidth="1.2"
+              vectorEffect="non-scaling-stroke"
+              className={i === 2 ? "fill-ember stroke-ember" : "fill-page stroke-ink"}
+            />
+            <text x={cx} y={cy + 3.5} textAnchor="middle" className={i === 2 ? "fill-page text-[9px]" : T9}>
+              {d}
+            </text>
           </g>
         )
       })}
       scenes={[
         {
-          caption: "Twelve institutions disclose their holdings each quarter. The filings are parsed off EDGAR, not off an aggregator.",
-          under: (
-            <>
-              {[0, 1, 2, 3].map((k) => (
-                <rect
-                  key={k}
-                  x={28 + k * 7}
-                  y={62 + k * 8}
-                  width="58"
-                  height="74"
-                  strokeWidth="1.2"
-                  className="fill-page stroke-ink"
-                />
-              ))}
-              <rect x="246" y="68" width="88" height="56" strokeWidth="1.2" className="fill-page stroke-ink" />
-            </>
-          ),
+          caption: "Filings, from 13Fs to macro series, land in one store, each row stamped with when it became public.",
           node: (
             <>
-              {[0, 1, 2, 3, 4].map((k) => (
-                <line key={k} x1="56" y1={92 + k * 11} x2="106" y2={92 + k * 11} strokeWidth="1" className="stroke-hair" />
+              {DOCS.map((_, i) => (
+                <Arrow key={i} x1={DOC_X + 44} y1={DOC_Y(i) + 12} x2="146" y2={84 + i * 10} />
               ))}
-              <text x="49" y="82" className={T10}>
-                13F
+              <rect x="150" y="66" width="100" height="76" fill="none" strokeWidth="1.2" className="stroke-ink" />
+              {[0, 1, 2, 3, 4].map((r) => (
+                <line key={r} x1="158" y1={80 + r * 12} x2="242" y2={80 + r * 12} strokeWidth="1" className="stroke-hair" />
+              ))}
+              <text x="200" y="58" textAnchor="middle" className={T10}>
+                point-in-time store
               </text>
-              <text x="28" y="168" className={T9}>
-                SEC EDGAR · twelve CIKs · quarterly
+              <text x="200" y="156" textAnchor="middle" className={T9}>
+                every row: available_at
               </text>
-              <Arrow x1="122" y1="106" x2="156" y2="106" cls="stroke-ink" width={1.2} />
-              <rect x="156" y="84" width="58" height="44" fill="none" strokeWidth="1.2" className="stroke-ink" />
-              <text x="185" y="110" textAnchor="middle" className={T11}>
-                parse
+              <Arrow x1="254" y1="104" x2="282" y2="104" />
+              <text x="288" y="90" className={T9}>
+                weekly update
               </text>
-              <Arrow x1="214" y1="106" x2="244" y2="106" cls="stroke-ink" width={1.2} />
-              <text x="246" y="142" className={T9}>
-                positions, by quarter
+              <text x="288" y="106" className={T9}>
+                scores
+              </text>
+              <text x="288" y="122" className={T9}>
+                forecasts
               </text>
             </>
           ),
         },
         {
-          caption: "Each position resolves into a signed weight change: what the book added to, trimmed, or let go of entirely.",
-          under: <line x1="28" y1={ZERO} x2="332" y2={ZERO} strokeWidth="1" className="stroke-ink" />,
+          caption: "A filing counts from the next market open. Features read through an as-of cursor, so a backtest never sees the future.",
+          under: <line x1="30" y1="150" x2="334" y2="150" strokeWidth="1" className="stroke-ink" />,
           node: (
             <>
-              <text x="28" y="34" className={T9}>
-                added
+              {ON_LINE.map((x) => (
+                <g key={x}>
+                  <line x1={x} y1="122" x2={x} y2="150" strokeWidth="1" strokeDasharray="2 2" className="stroke-meta" />
+                  <line x1={x + 10} y1="146" x2={x + 10} y2="154" strokeWidth="1.2" className="stroke-ink" />
+                </g>
+              ))}
+              <line x1="214" y1="44" x2="214" y2="162" strokeWidth="1.4" className="stroke-ember" />
+              <text x="218" y="52" className={T10}>
+                as of
               </text>
-              <text x="28" y="198" className={T9}>
-                trimmed or exited
+              <rect x="215" y="62" width="119" height="94" className="fill-page" fillOpacity="0.7" />
+              <text x="30" y="172" className={T9}>
+                filed · then available at the next open
               </text>
-              <text x="332" y="198" textAnchor="end" className={T9}>
-                Δ portfolio weight, quarter over quarter
+              <text x="334" y="172" textAnchor="end" className={T9}>
+                time
               </text>
             </>
           ),
         },
         {
-          caption: "A gradient-boosted regressor scores conviction; a sequence model ranks the positions each book is likely to open next.",
+          caption: "Forecasts are logged before the outcome and scored once. Nothing sizes a position until it beats the S&P 500 out of sample.",
           under: (
             <>
-              <path d="M28,186 A46,46 0 0 1 120,186" fill="none" strokeWidth="1.2" className="stroke-ink" />
-              <line x1="174" y1="40" x2="174" y2="196" strokeWidth="1" className="stroke-hair" />
+              <line x1="80" y1="170" x2="290" y2="170" strokeWidth="1" className="stroke-ink" />
+              <line x1="80" y1="40" x2="80" y2="170" strokeWidth="1" className="stroke-ink" />
+              <line x1="80" y1="170" x2="290" y2="40" strokeWidth="1" strokeDasharray="4 3" className="stroke-meta" />
             </>
           ),
           node: (
             <>
-              <line
-                x1="74"
-                y1="186"
-                x2="74"
-                y2="146"
-                strokeWidth="1.6"
-                strokeLinecap="round"
-                className="stroke-ink fig-anim a-needle o-bottom"
-                style={v({ "--dur": "5s" })}
-              />
-              <circle cx="74" cy="186" r="3" className="fill-ink" />
-              <text x="24" y="200" textAnchor="middle" className={T9}>
-                −1
+              <text x="185" y="188" textAnchor="middle" className={T9}>
+                stated probability
               </text>
-              <text x="124" y="200" textAnchor="middle" className={T9}>
-                +1
+              <text x="72" y="105" textAnchor="middle" transform="rotate(-90 72 105)" className={T9}>
+                how often it happened
               </text>
-              <text x="74" y="130" textAnchor="middle" className={T10}>
-                conviction
-              </text>
-              <text x="204" y="42" className={T10}>
-                predicted new positions
-              </text>
-              <text x="204" y="206" className={T9}>
-                ranked by predicted weight
+              <text x="290" y="34" textAnchor="end" className={T9}>
+                calibrated
               </text>
             </>
           ),

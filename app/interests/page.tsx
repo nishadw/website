@@ -63,11 +63,12 @@ export default function InterestsPage() {
         <section className="mb-20">
           <SectionHeader number="2" label="Investing" />
           <p className="prose-serif text-[18.5px] leading-[1.45] text-body mt-5 max-w-[46rem]">
-            I own a small handful of companies based on a belief of future macro trends. Most of my
-            choices are discretionary, but I have begun to use a systematic approach for a small portion of the portfolio.
+            Most of the book sits in index funds. The rest is a handful of companies, each held on a written
+            thesis with the condition that would end it. The aim is compound growth per unit of drawdown, and
+            Norman, below, is the research desk behind those calls.
           </p>
 
-          {/* The systematic part, in full. */}
+          {/* The desk, in full. */}
           {independentProjects.map((project) => (
             <div key={project.id} id={project.id} className="mt-12 pt-10 border-t border-hair scroll-mt-20">
               <ProjectDetail project={project} showContext={false} />
