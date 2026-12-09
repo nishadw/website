@@ -29,7 +29,7 @@ const pastimes: { label: string; detail: string; note: ReactNode }[] = [
   {
     label: "Classical",
     detail: "Mahler, Saint-Saëns, Elgar",
-    note: "Mahler for scale, Saint-Saëns for color, Elgar for melody.",
+    note: "Violin, cello, and strings generally.",
   },
   {
     label: "Movies",
