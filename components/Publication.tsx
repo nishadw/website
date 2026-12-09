@@ -1,6 +1,4 @@
-"use client"
-
-import { Fragment, useState, type FC } from "react"
+import { Fragment, type FC } from "react"
 import type { Project } from "@/lib/projects"
 import { SELF, venueLine, type Paper } from "@/lib/research"
 import { FigFirstPassage, FigDifficulty, FigMatchPlay, FigTriage } from "@/components/ProjectFigures"
@@ -13,27 +11,18 @@ const figures: Record<string, FC> = {
   triage: FigTriage,
 }
 
-const BTN =
-  "inline-flex items-center h-8 px-3 border border-hair rounded-[3px] text-[13px] tracking-wide uppercase text-body hover:text-ink hover:border-meta"
+// The links worth a reader's click; the rest are named in the citation lines.
+const SHOWN = ["Paper", "Preprint", "Repository"]
 
-/* One entry in a publication list: the venue badge over the plate, then the
-   paper as a reference list sets it, then the buttons. */
+/* One entry in a publication list: the plate, then the paper as a reference
+   list sets it, then its links. */
 export default function Publication({ paper, project }: { paper: Paper; project: Project }) {
-  const [open, setOpen] = useState(false)
   const Figure = figures[project.id]
-  const links = [
-    ...project.links,
-    ...(paper.doi ? [{ label: "DOI", href: `https://doi.org/${paper.doi}` }] : []),
-  ]
+  const links = project.links.filter((l) => SHOWN.includes(l.label))
 
   return (
     <article id={paper.id} className="grid md:grid-cols-[360px_minmax(0,1fr)] gap-x-14 gap-y-5 py-12 border-t border-hair scroll-mt-20">
-      <div className="min-w-0">
-        <p className="mb-3 py-1.5 rounded-[3px] bg-accent text-page text-center text-[14px] font-medium tracking-wide">
-          {paper.abbr}
-        </p>
-        {Figure && <Figure />}
-      </div>
+      <div className="min-w-0">{Figure && <Figure />}</div>
 
       <div className="min-w-0">
         <h3 className="prose-serif text-[24px] leading-[1.25] text-ink">{paper.publishedTitle ?? paper.title}</h3>
@@ -53,30 +42,27 @@ export default function Publication({ paper, project }: { paper: Paper; project:
           {venueLine(paper)}
           {paper.details && `, ${paper.details}`}
         </p>
+        {paper.doi && (
+          <p className="mt-1 text-[14px] text-meta">
+            <a href={`https://doi.org/${paper.doi}`} target="_blank" rel="noreferrer" className="text-accent hover:underline">
+              doi:{paper.doi}
+            </a>
+          </p>
+        )}
         {paper.alsoIn && <p className="mt-1 text-[14px] text-meta">Also in {paper.alsoIn}</p>}
         {paper.presented?.map((t) => (
           <p key={t} className="mt-1 text-[14px] text-meta">Presented at {t}</p>
         ))}
         {paper.authors && <p className="mt-1 text-[14px] text-meta">{paper.status}</p>}
 
-        <div className="mt-5 flex flex-wrap gap-2">
-          <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} className={BTN}>
-            Abstract
-          </button>
+        <div className="mt-5 flex flex-wrap items-baseline gap-x-6 gap-y-2 text-[16px]">
           {links.map((l) => (
-            <a key={l.href} href={l.href} target="_blank" rel="noreferrer" className={BTN}>
-              {l.label}
+            <a key={l.href} href={l.href} target="_blank" rel="noreferrer" className="text-accent hover:underline">
+              {l.label} <span aria-hidden="true">↗</span>
             </a>
           ))}
-          {project.note && <span className="self-center text-[14px] text-meta ml-1">{project.note}</span>}
+          {project.note && <span className="text-[14px] text-meta">{project.note}</span>}
         </div>
-
-        {open && (
-          <div className="mt-5 max-w-[46rem]">
-            <p className="prose-serif text-[18px] leading-[1.45] text-body">{project.blurb}</p>
-            <p className="mt-3 text-[14px] text-meta">{project.keywords.join(" · ")}</p>
-          </div>
-        )}
       </div>
     </article>
   )
