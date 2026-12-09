@@ -17,8 +17,6 @@ export type Paper = {
   // Volume, issue and pages, as a citation would set them.
   details?: string
   doi?: string
-  // The venue as a badge sets it: "NeurIPS", "CHI".
-  abbr: string
   // Talks given on the paper.
   presented?: string[]
 }
@@ -33,7 +31,6 @@ export const allResearch: Paper[] = [
     id: "first-passage",
     title: "Neural Stochastic Differential Equations for Portfolio Risk",
     publisher: "In preparation",
-    abbr: "Preprint",
     status: "First author",
     href: "",
   },
@@ -41,7 +38,6 @@ export const allResearch: Paper[] = [
     id: "difficulty",
     title: "Easy2Hard-Bench",
     publisher: "NeurIPS 2024",
-    abbr: "NeurIPS",
     year: 2024,
     status: "Research assistant",
     href: "https://neurips.cc/virtual/2024/poster/97554",
@@ -53,7 +49,6 @@ export const allResearch: Paper[] = [
     id: "match-play",
     title: "A Game-Theoretic Study of Adversary Strategy in Golf",
     publisher: "Computational Statistics",
-    abbr: "Comp. Stat.",
     year: 2024,
     status: "First author",
     href: "https://link.springer.com/article/10.1007/s00180-024-01555-5",
@@ -68,7 +63,6 @@ export const allResearch: Paper[] = [
     id: "triage",
     title: "Using Model Classification to Detect Bias in Hospital Triaging",
     publisher: "Annals of Biomedical Science and Engineering",
-    abbr: "ABSE",
     year: 2023,
     status: "Co-author",
     href: "https://www.biomedscijournal.com/journals/abse/abse-aid1022.php",
