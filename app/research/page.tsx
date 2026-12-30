@@ -24,7 +24,7 @@ const papersLd = allResearch
 export const metadata: Metadata = {
   title: "Research · Nishad Wajge",
   description:
-    "Drawdown risk as a first-passage probability under neural SDEs, standardized difficulty labels for profiling LLMs, match play as a Markov decision process, and implicit bias in hospital triage.",
+    "Forecasting produce shelf life with neural SDEs, standardized difficulty labels for profiling LLMs, match play as a Markov decision process, and implicit bias in hospital triage.",
 }
 
 export default function ResearchPage() {

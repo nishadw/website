@@ -11,8 +11,6 @@ export type Project = {
   title?: string
   // A short form, for places the full title would wrap.
   short?: string
-  // Affiliation and year.
-  context: string
   // Two or three declarative sentences. Keywords carry the stack, so the prose
   // does not have to.
   blurb: string
@@ -34,11 +32,10 @@ export const allProjects: Project[] = [
   {
     id: "first-passage",
     researchId: "first-passage",
-    short: "Drawdown risk",
-    context: "First author · in preparation",
+    short: "Produce shelf life",
     blurb:
-      "The risk a portfolio manager answers for is a drawdown: a fall from the peak deep enough to force a decision. This learns a portfolio's drift and diffusion as a neural SDE and forecasts drawdown risk as a first-passage probability, the chance the limit is breached by each horizon.",
-    keywords: ["neural SDEs", "first-passage probabilities", "drawdown risk"],
+      "Ripeness is modeled as a latent diffusion with learned drift and noise, seen only through photos of the fruit. Spoilage is the first time it crosses a threshold, so the forecast is a full distribution over days left. The test is storage temperatures the model never trained on.",
+    keywords: ["neural SDEs", "forecasting under uncertainty", "food waste"],
     links: [],
     note: "Code to follow.",
   },
@@ -46,7 +43,6 @@ export const allProjects: Project[] = [
     id: "difficulty",
     researchId: "difficulty",
     short: "Difficulty calibration",
-    context: "Research assistant · NeurIPS 2024, Datasets & Benchmarks",
     blurb:
       "Benchmarks call a problem easy, medium or hard, which tells you almost nothing. This puts difficulty on a continuous scale learned from how people and models actually did, so accuracy becomes a curve and you can see exactly where a model gives out.",
     keywords: ["item-response theory", "Glicko-2 rating", "difficulty calibration", "generalization"],
@@ -63,7 +59,6 @@ export const allProjects: Project[] = [
     id: "match-play",
     researchId: "match-play",
     short: "Match play as an MDP",
-    context: "First author · Computational Statistics, 2024",
     blurb:
       "Should a professional play differently because of who they are across from? Posed as a two-player game on tour shot data, the answer is almost always no: the edge is real in a narrow band of situations and swamped everywhere else by not knowing your opponent well enough.",
     keywords: ["game theory", "Markov decision processes", "stochastic games", "value iteration"],
@@ -77,7 +72,6 @@ export const allProjects: Project[] = [
     id: "triage",
     researchId: "triage",
     short: "Implicit bias in triage",
-    context: "Co-author · Annals of Biomedical Science and Engineering, 2023 · also in JUST Health, Stanford School of Medicine, 2022",
     blurb:
       "Who gets admitted at the emergency room door, and what actually decided it. At the same severity, patients on federally run insurance were admitted less often than those on private plans. Language, against expectation, was not a barrier.",
     keywords: ["Shapley attribution", "game-theoretic interpretability", "ensemble classification"],
