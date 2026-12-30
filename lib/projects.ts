@@ -18,8 +18,6 @@ export type Project = {
   // work is made of, and a framework list tells them nothing they want.
   keywords: string[]
   links: ProjectLink[]
-  // Why there is no repository link, when there is none.
-  note?: string
 }
 
 export const projectTitle = (p: Project) =>
@@ -37,7 +35,6 @@ export const allProjects: Project[] = [
       "Ripeness is modeled as a latent diffusion with learned drift and noise, seen only through photos of the fruit. Spoilage is the first time it crosses a threshold, so the forecast is a full distribution over days left. The test is storage temperatures the model never trained on.",
     keywords: ["neural SDEs", "forecasting under uncertainty", "food waste"],
     links: [],
-    note: "Code to follow.",
   },
   {
     id: "difficulty",

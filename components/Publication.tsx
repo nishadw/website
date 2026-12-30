@@ -62,14 +62,15 @@ export default function Publication({ paper, project }: { paper: Paper; project:
           <p className="mt-4 prose-serif text-[18.5px] leading-[1.45] text-body max-w-[46rem]">{project.blurb}</p>
         )}
 
-        <div className="mt-5 flex flex-wrap items-baseline gap-x-6 gap-y-2 text-[16px]">
-          {links.map((l) => (
-            <a key={l.href} href={l.href} target="_blank" rel="noreferrer" className="text-accent hover:underline">
-              {l.label} <span aria-hidden="true">↗</span>
-            </a>
-          ))}
-          {project.note && <span className="text-[14px] text-meta">{project.note}</span>}
-        </div>
+        {links.length > 0 && (
+          <div className="mt-5 flex flex-wrap items-baseline gap-x-6 gap-y-2 text-[16px]">
+            {links.map((l) => (
+              <a key={l.href} href={l.href} target="_blank" rel="noreferrer" className="text-accent hover:underline">
+                {l.label} <span aria-hidden="true">↗</span>
+              </a>
+            ))}
+          </div>
+        )}
       </div>
     </article>
   )

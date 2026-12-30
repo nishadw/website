@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import Footer from "@/components/Footer"
 import PageHeader from "@/components/PageHeader"
-import { groupExperience, type ExpEntry, type ExpGroup } from "@/lib/experience"
+import { groupExperience, type ExpEntry } from "@/lib/experience"
 
 export const metadata: Metadata = {
   title: "Experience · Nishad Wajge",
@@ -9,36 +9,30 @@ export const metadata: Metadata = {
     "Amazon Smart Vehicles, Amazon Leo, Mercor, General Dynamics Information Technology, Booz Allen Hamilton, and the Internal Revenue Service.",
 }
 
-// "2025–2026", or "2024" when every role sits in one year.
-function yearSpan(g: ExpGroup) {
-  const years = g.roles.flatMap((r) => (r.period.match(/\d{4}/g) ?? []).map(Number))
-  const lo = Math.min(...years)
-  const hi = Math.max(...years)
-  return lo === hi ? String(lo) : `${lo}–${hi}`
-}
+const ROW = "grid md:grid-cols-[13rem_minmax(0,1fr)] gap-x-10"
 
-function Role({ exp }: { exp: ExpEntry }) {
+/* One role: its dates in the left column, level with its title. */
+function Role({ exp, first }: { exp: ExpEntry; first: boolean }) {
   return (
-    <div id={exp.id} className="scroll-mt-20 pt-6 first:pt-0">
-      <h3 className="text-[20px] leading-[1.3] text-ink">{exp.unit ? `${exp.role} · ${exp.unit}` : exp.role}</h3>
-      <p className="text-[14px] text-meta mt-1">
-        <span className="tnum">{exp.period}</span>
-      </p>
-
-      <ul className="mt-4 space-y-1.5 max-w-[52rem]">
-        {exp.points.map((point, i) => (
-          <li key={i} className="prose-serif text-[18.5px] leading-[1.45] text-body pl-5 relative">
-            <span className="absolute left-0 text-meta" aria-hidden="true">–</span>
-            {point}
-          </li>
-        ))}
-      </ul>
+    <div id={exp.id} className={`${ROW} scroll-mt-20`}>
+      <p className={`text-[14px] leading-[1.45] text-meta tnum md:pt-[5px] ${first ? "" : "mt-8"}`}>{exp.period}</p>
+      <div className={first ? "" : "md:mt-8"}>
+        <h3 className="text-[20px] leading-[1.3] text-ink">{exp.unit ? `${exp.role} · ${exp.unit}` : exp.role}</h3>
+        <ul className="mt-4 space-y-1.5 max-w-[52rem]">
+          {exp.points.map((point, i) => (
+            <li key={i} className="prose-serif text-[18.5px] leading-[1.45] text-body pl-5 relative">
+              <span className="absolute left-0 text-meta" aria-hidden="true">–</span>
+              {point}
+            </li>
+          ))}
+        </ul>
+      </div>
     </div>
   )
 }
 
-/* A ledger: years in a narrow left column, the employer and its
-   roles in the right. Two roles at one employer read as one place. */
+/* A ledger: dates in a narrow left column, the employer and its roles in the
+   right. Two roles at one employer read as one place, each with its own dates. */
 export default function ExperiencePage() {
   const groups = groupExperience()
 
@@ -49,17 +43,12 @@ export default function ExperiencePage() {
 
         {groups.map((g) => (
           <section key={g.org} className="py-10 border-t border-hair">
-            <div className="grid md:grid-cols-[13rem_minmax(0,1fr)] gap-x-10 gap-y-3">
-              <p className="text-[14px] leading-[1.45] text-meta tnum md:pt-2">{yearSpan(g)}</p>
-              <div>
-                <h2 className="text-[26px] leading-[1.25] text-ink mb-5">{g.org}</h2>
-                <div className="divide-y divide-hair [&>*]:pb-6 [&>*:last-child]:pb-0">
-                  {g.roles.map((r) => (
-                    <Role key={r.id} exp={r} />
-                  ))}
-                </div>
-              </div>
+            <div className={ROW}>
+              <h2 className="md:col-start-2 text-[26px] leading-[1.25] text-ink mb-5">{g.org}</h2>
             </div>
+            {g.roles.map((r, i) => (
+              <Role key={r.id} exp={r} first={i === 0} />
+            ))}
           </section>
         ))}
 
