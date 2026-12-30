@@ -22,7 +22,7 @@ export default function HomeHero({ field }: { field: ReactNode }) {
 
         {/* Who vouches for the line above. */}
         <div className="mt-6 space-y-1 text-[14px] leading-[1.5] text-meta">
-          <p>B.S. Computer Science, University of Maryland, December 2026</p>
+          <p>B.S. Computer Science, University of Maryland</p>
         </div>
 
         <p className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-[16px] text-meta">
