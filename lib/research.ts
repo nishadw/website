@@ -4,8 +4,6 @@ export type Paper = {
   // Where it appeared, or where it is headed.
   publisher: string
   year?: number
-  // Author status, and nothing else.
-  status: string
   href: string
   // The full author list, in published order, where Nishad is an author.
   // Omitted where he contributed without authorship.
@@ -19,6 +17,10 @@ export type Paper = {
   doi?: string
   // Talks given on the paper.
   presented?: string[]
+  // Set only where he contributed without authorship, so the page does not imply it.
+  role?: string
+  // Who paid for it.
+  funding?: string
 }
 
 export const SELF = "Nishad Wajge"
@@ -29,17 +31,17 @@ export const SELF = "Nishad Wajge"
 export const allResearch: Paper[] = [
   {
     id: "first-passage",
-    title: "Neural Stochastic Differential Equations for Portfolio Risk",
+    title: "Forecasting Produce Shelf Life with Neural SDEs",
     publisher: "In preparation",
-    status: "First author",
+    funding: "USDA",
     href: "",
   },
   {
     id: "difficulty",
     title: "Easy2Hard-Bench",
     publisher: "NeurIPS 2024",
+    role: "Research assistant",
     year: 2024,
-    status: "Research assistant",
     href: "https://neurips.cc/virtual/2024/poster/97554",
     publishedTitle:
       "Easy2Hard-Bench: Standardized Difficulty Labels for Profiling LLM Performance and Generalization",
@@ -50,7 +52,6 @@ export const allResearch: Paper[] = [
     title: "A Game-Theoretic Study of Adversary Strategy in Golf",
     publisher: "Computational Statistics",
     year: 2024,
-    status: "First author",
     href: "https://link.springer.com/article/10.1007/s00180-024-01555-5",
     authors: ["Nishad Wajge", "Gautier Stauffer"],
     publishedTitle:
@@ -64,7 +65,6 @@ export const allResearch: Paper[] = [
     title: "Using Model Classification to Detect Bias in Hospital Triaging",
     publisher: "Annals of Biomedical Science and Engineering",
     year: 2023,
-    status: "Co-author",
     href: "https://www.biomedscijournal.com/journals/abse/abse-aid1022.php",
     alsoIn: "JUST Health, Stanford School of Medicine, 2022",
     authors: ["Patrick Ting", "Aayaan Sahu", "Nishad Wajge", "Vineet Rao", "Hiresh Poosarla", "Phil Mui"],

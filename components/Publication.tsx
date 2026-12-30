@@ -27,16 +27,18 @@ export default function Publication({ paper, project }: { paper: Paper; project:
       <div className="min-w-0">
         <h3 className="prose-serif text-[24px] leading-[1.25] text-ink">{paper.publishedTitle ?? paper.title}</h3>
 
-        <p className="mt-2 text-[16px] leading-[1.5] text-body">
-          {paper.authors
-            ? paper.authors.map((a, i) => (
-                <Fragment key={a}>
-                  {i > 0 && (i === paper.authors!.length - 1 ? (paper.authors!.length > 2 ? ", and " : " and ") : ", ")}
-                  {a === SELF ? <span className="text-ink font-medium underline underline-offset-4">{a}</span> : a}
-                </Fragment>
-              ))
-            : paper.status}
-        </p>
+        {paper.authors && (
+          <p className="mt-2 text-[16px] leading-[1.5] text-body">
+            {paper.authors.map((a, i) => (
+              <Fragment key={a}>
+                {i > 0 && (i === paper.authors!.length - 1 ? (paper.authors!.length > 2 ? ", and " : " and ") : ", ")}
+                {a === SELF ? <span className="text-ink font-medium underline underline-offset-4">{a}</span> : a}
+              </Fragment>
+            ))}
+          </p>
+        )}
+
+        {paper.role && <p className="mt-2 text-[16px] leading-[1.5] text-body">{paper.role}</p>}
 
         <p className="mt-1 prose-serif italic text-[17px] leading-[1.45] text-body">
           {venueLine(paper)}
@@ -53,7 +55,12 @@ export default function Publication({ paper, project }: { paper: Paper; project:
         {paper.presented?.map((t) => (
           <p key={t} className="mt-1 text-[14px] text-meta">Presented at {t}</p>
         ))}
-        {paper.authors && <p className="mt-1 text-[14px] text-meta">{paper.status}</p>}
+        {paper.funding && <p className="mt-1 text-[14px] text-meta">Funded by the {paper.funding}</p>}
+
+        {/* Nothing to click through to yet, so the summary stands in for the paper. */}
+        {!paper.href && (
+          <p className="mt-4 prose-serif text-[18.5px] leading-[1.45] text-body max-w-[46rem]">{project.blurb}</p>
+        )}
 
         <div className="mt-5 flex flex-wrap items-baseline gap-x-6 gap-y-2 text-[16px]">
           {links.map((l) => (

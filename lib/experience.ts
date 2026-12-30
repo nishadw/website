@@ -6,7 +6,6 @@ export type ExpEntry = {
   unit?: string
   role: string
   period: string
-  location?: string
   points: string[]
 }
 
@@ -22,7 +21,6 @@ export const allExperience: ExpEntry[] = [
     unit: "Smart Vehicles",
     role: "Software Engineer Intern",
     period: "Jun–Sep 2026",
-    location: "Sunnyvale, CA",
     points: [
       "Shipped on-device speaker identification to a production vehicle fleet",
       "Designed the statistical test that decides when a retrained model ships",
@@ -34,7 +32,6 @@ export const allExperience: ExpEntry[] = [
     unit: "Leo",
     role: "Machine Learning Engineer",
     period: "Jan–May 2026",
-    location: "College Park, MD",
     points: [
       "Forecast international space policy a year ahead from published research",
       "Built the ingestion pipeline that made those signals reliable to forecast on",
@@ -45,7 +42,6 @@ export const allExperience: ExpEntry[] = [
     org: "Mercor",
     role: "Software Engineer",
     period: "Nov 2025–May 2026",
-    location: "San Francisco, CA",
     points: [
       "Built an RLHF preference-data pipeline for training LLM coding agents",
       "Benchmarked LLMs against human baselines in coding, science and cryptography",
@@ -56,7 +52,6 @@ export const allExperience: ExpEntry[] = [
     org: "General Dynamics Information Technology",
     role: "Software Engineer Intern",
     period: "Jun–Aug 2025",
-    location: "Annapolis Junction, MD",
     points: [
       "Delivered an edge vision system that streams object positions to operators",
       "Hardened its models against adversarial inputs and ran them fully on-device",
@@ -67,7 +62,6 @@ export const allExperience: ExpEntry[] = [
     org: "General Dynamics Information Technology",
     role: "Machine Learning Engineer",
     period: "Jan–May 2025",
-    location: "College Park, MD",
     points: [
       "Led a team building a retrieval assistant over an agency's record corpus",
       "Cut analyst search time from hours to minutes",
@@ -78,7 +72,6 @@ export const allExperience: ExpEntry[] = [
     org: "Booz Allen Hamilton",
     role: "Engineering Project Manager",
     period: "Sep–Dec 2024",
-    location: "McLean, VA",
     points: [
       "Automated medical policy review, keeping human judgment at each decision",
       "Replaced a manual audit with one that surfaces only cases needing review",
@@ -89,7 +82,6 @@ export const allExperience: ExpEntry[] = [
     org: "Internal Revenue Service",
     role: "Software Engineer Intern",
     period: "Jan–Dec 2024",
-    location: "Washington, DC",
     points: [
       "Delivered the data pipeline behind fraud detection for national tax filings",
       "Modernized the division's build system, removing a bottleneck for engineers",

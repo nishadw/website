@@ -23,7 +23,6 @@ function Role({ exp }: { exp: ExpEntry }) {
       <h3 className="text-[20px] leading-[1.3] text-ink">{exp.unit ? `${exp.role} · ${exp.unit}` : exp.role}</h3>
       <p className="text-[14px] text-meta mt-1">
         <span className="tnum">{exp.period}</span>
-        {exp.location && ` · ${exp.location}`}
       </p>
 
       <ul className="mt-4 space-y-1.5 max-w-[52rem]">
@@ -38,7 +37,7 @@ function Role({ exp }: { exp: ExpEntry }) {
   )
 }
 
-/* A ledger: number and years in a narrow left column, the employer and its
+/* A ledger: years in a narrow left column, the employer and its
    roles in the right. Two roles at one employer read as one place. */
 export default function ExperiencePage() {
   const groups = groupExperience()
@@ -48,13 +47,10 @@ export default function ExperiencePage() {
       <div className="max-w-[1280px] mx-auto px-6 sm:px-12 pt-20 pb-28">
         <PageHeader title="Experience" />
 
-        {groups.map((g, i) => (
+        {groups.map((g) => (
           <section key={g.org} className="py-10 border-t border-hair">
             <div className="grid md:grid-cols-[13rem_minmax(0,1fr)] gap-x-10 gap-y-3">
-              <div className="text-[14px] leading-[1.45] text-meta tnum">
-                <span>{String(i + 1).padStart(2, "0")}</span>
-                <p className="mt-3">{yearSpan(g)}</p>
-              </div>
+              <p className="text-[14px] leading-[1.45] text-meta tnum md:pt-2">{yearSpan(g)}</p>
               <div>
                 <h2 className="text-[26px] leading-[1.25] text-ink mb-5">{g.org}</h2>
                 <div className="divide-y divide-hair [&>*]:pb-6 [&>*:last-child]:pb-0">
