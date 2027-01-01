@@ -38,6 +38,7 @@ export default function Publication({ paper, project }: { paper: Paper; project:
           </p>
         )}
 
+        {paper.lab && <p className="mt-1 text-[16px] leading-[1.5] text-body">{paper.lab}</p>}
         {paper.role && <p className="mt-1 text-[16px] leading-[1.5] text-body">{paper.role}</p>}
 
         {/* An unpublished paper has no venue; its section heading says so. */}

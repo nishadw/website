@@ -19,6 +19,8 @@ export type Paper = {
   presented?: string[]
   // Set only where he contributed without authorship, so the page does not imply it.
   role?: string
+  // The lab the work was done in, where no role line names it.
+  lab?: string
   // Who paid for it.
   funding?: string
 }
@@ -34,6 +36,7 @@ export const allResearch: Paper[] = [
     id: "first-passage",
     title: "Neural Stochastic Differential Equations for Food Waste Reduction",
     publisher: "In preparation",
+    lab: "GAMMA Lab, University of Maryland",
     funding: "USDA",
     href: "",
   },
@@ -63,7 +66,7 @@ export const allResearch: Paper[] = [
   },
   {
     id: "triage",
-    title: "Using Model Classification to Detect Bias in Hospital Triaging",
+    title: "Trials of Triage: Using Model Classification to Detect Bias in Hospital Triaging",
     publisher: "Annals of Biomedical Science and Engineering",
     year: 2023,
     href: "https://www.biomedscijournal.com/journals/abse/abse-aid1022.php",
