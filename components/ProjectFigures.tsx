@@ -73,7 +73,7 @@ function Arrow({
 }
 
 /* ═══════════════════════════════════════════════════════════════════════
-   1 · Forecasting produce shelf life with neural SDEs
+   1 · Neural SDEs for food waste reduction
        Four photographs become four points on a latent path, then four
        marks of history on a forecast axis.
    ═══════════════════════════════════════════════════════════════════════ */
@@ -94,7 +94,7 @@ const HIST_X = [40, 56, 72, 88]
 export function FigFirstPassage() {
   return (
     <Plate
-      label="Three panels. Photographs of one fruit on four days, with the day it spoils unknown. The same four photographs become points on a hidden ripeness path that crosses a spoilage line. The four then compress into history on a time axis, under a forecast of the days left."
+      label="Three panels. Photographs of one fruit on four days, with the day it spoils unknown. The same four photographs become points on a hidden ripeness path that crosses a spoilage line, with slower paths for cooler rooms. The four then compress into history on a time axis, under a forecast of the days left."
       carriers={VISITS.map((x, i) => (
         <g
           key={x}
@@ -160,13 +160,13 @@ export function FigFirstPassage() {
           ),
         },
         {
-          caption: "Each photo is a noisy reading of ripeness. The fruit spoils when ripeness crosses the line.",
+          caption: "Each photo is a noisy reading of ripeness. A cooler room slows the same climb toward the spoilage line.",
           under: (
             <>
               <line x1="30" y1="34" x2="30" y2="162" strokeWidth="1" className="stroke-hair" />
               <line x1="30" y1="162" x2="334" y2="162" strokeWidth="1" className="stroke-hair" />
-              <polyline points={WALK_FAINT_A} fill="none" strokeWidth="1" strokeLinejoin="round" className="stroke-hair" />
-              <polyline points={WALK_FAINT_B} fill="none" strokeWidth="1" strokeLinejoin="round" className="stroke-hair" />
+              <polyline points={WALK_FAINT_A} fill="none" strokeWidth="1" strokeLinejoin="round" className="stroke-meta" />
+              <polyline points={WALK_FAINT_B} fill="none" strokeWidth="1" strokeLinejoin="round" className="stroke-meta" />
               <polyline points={WALK} fill="none" strokeWidth="1.4" strokeLinejoin="round" className="stroke-ink" />
             </>
           ),
@@ -180,8 +180,11 @@ export function FigFirstPassage() {
               <text x="278" y="42" className={T9}>
                 spoiled
               </text>
+              <text x="290" y="114" className={T9}>
+                cooler
+              </text>
               <text x="30" y="182" className={T9}>
-                hidden ripeness
+                ripeness, paced by temperature (Arrhenius)
               </text>
               <text x="334" y="182" textAnchor="end" className={T9}>
                 time
@@ -284,7 +287,7 @@ export function FigDifficulty() {
           ),
         },
         {
-          caption: "Item-response theory and Glicko-2 re-estimate every problem on one continuous standardized scale, from human and model attempt records.",
+          caption: "Item-response theory and Glicko-2 place every problem on one scale, from human and model attempts.",
           under: <line x1="30" y1="156" x2="334" y2="156" strokeWidth="1" className="stroke-ink" />,
           node: (
             <>
@@ -358,121 +361,139 @@ export function FigDifficulty() {
 }
 
 /* ═══════════════════════════════════════════════════════════════════════
-   6 · Match play as a Markov decision process
-       Two balls leave the same tee, land on two candidate policies, and
-       settle onto the measured gain from conditioning.
+   6 · Match play as a stochastic game
+       Two balls on a green; the same two balls mark where stroke play and
+       match play would aim; then they become the key to the measured gain.
+       The paper studies putting, so there is no tee shot here.
    ═══════════════════════════════════════════════════════════════════════ */
 
+// Gain from match-play over stroke-play strategy, by shot difference from -4
+// to 4, in points: the mean and max columns of the paper's last table.
+const GAIN_MEAN = [0, 0, 0.0015, 0.0065, 0.0027, 0.0063, 0.0084, 0.0029, 0.0003]
+const GAIN_MAX = [0, 0, 0.0141, 0.0355, 0.0446, 0.0446, 0.0434, 0.0435, 0.0228]
+const gainX = (i: number) => 62 + i * 32
+const gainH = (v: number) => (v / 0.05) * 100
+
 export function FigMatchPlay() {
-  const tee: [number, number] = [44, 180]
+  const HOLE: [number, number] = [250, 95]
+  // Where each ball lies, where it marks an aim point, and where it keys the chart.
+  const balls = [
+    { at: [60, 150], aim: [276, 87.5], key: [60, 34] },
+    { at: [150, 140], aim: [308, 78.2], key: [160, 34] },
+  ]
+  const flag = (
+    <>
+      <line x1={HOLE[0]} y1={HOLE[1]} x2={HOLE[0]} y2="52" strokeWidth="1.2" className="stroke-ink" />
+      <path d="M250,53 L266,59 L250,65 Z" strokeWidth="1" className="fill-ink stroke-ink" />
+      <ellipse cx={HOLE[0]} cy={HOLE[1]} rx="5" ry="2.6" className="fill-ink" />
+    </>
+  )
+  const green = <ellipse cx="184" cy="116" rx="156" ry="62" fill="none" strokeWidth="1" strokeDasharray="4 4" className="stroke-meta" />
   return (
     <Plate
-      label="Three panels. A golf hole scored by hole rather than by stroke. Two candidate policies, one blind to the opponent and one conditioned on their distribution, each with its own dispersion ellipse. The measured gain from conditioning across match states, near zero outside one narrow band."
-      carriers={[
-        { to2: [252, 112] as [number, number], to3: [120, 110] as [number, number], dx: 0 },
-        { to2: [298, 68] as [number, number], to3: [236, 76] as [number, number], dx: 6 },
-      ].map((c, i) => (
+      label="Three panels. Two balls on a green at different distances from the hole. One putt with two aim points past the hole, the match-play aim farther than the stroke-play aim. A chart of the gain from match-play strategy at each shot difference, small on average everywhere."
+      carriers={balls.map((c, i) => (
         <g
           key={i}
           className="fig-anim a-morph"
           style={morph(
-            { x: c.to2[0] - tee[0] - c.dx, y: c.to2[1] - tee[1] },
-            { x: c.to3[0] - tee[0] - c.dx, y: c.to3[1] - tee[1] }
+            { x: c.aim[0] - c.at[0], y: c.aim[1] - c.at[1] },
+            { x: c.key[0] - c.at[0], y: c.key[1] - c.at[1] }
           )}
         >
-          <circle cx={tee[0] + c.dx} cy={tee[1]} r="3.4" strokeWidth="1.2" className={i === 0 ? "fill-ink stroke-ink" : "fill-page stroke-ink"} />
+          <circle cx={c.at[0]} cy={c.at[1]} r="3.6" strokeWidth="1.2" className={i === 0 ? "fill-ink stroke-ink" : "fill-page stroke-ink"} />
         </g>
       ))}
       scenes={[
         {
-          caption: "Match play is scored by hole, not by stroke. A blow-up costs one hole, and a birdie wins exactly one.",
+          caption: "Two players on a green. Whoever is farther from the hole putts next, and the hole is worth one point.",
           under: (
             <>
-              <ellipse cx="290" cy="76" rx="52" ry="36" fill="none" strokeWidth="1" strokeDasharray="4 4" className="stroke-meta" />
-              <ellipse cx="178" cy="144" rx="34" ry="18" fill="none" strokeWidth="1" strokeDasharray="1.5 3" className="stroke-meta" />
+              {green}
+              {balls.map((c, i) => (
+                <line key={i} x1={c.at[0]} y1={c.at[1]} x2={HOLE[0]} y2={HOLE[1]} strokeWidth="1" strokeDasharray="2 3" className="stroke-meta" />
+              ))}
             </>
           ),
           node: (
             <>
-              <line x1="298" y1="66" x2="298" y2="34" strokeWidth="1.2" className="stroke-ink" />
-              <path d="M298,36 L316,42 L298,48 Z" strokeWidth="1" className="fill-ink stroke-ink" />
-              <circle cx="298" cy="68" r="2.4" className="fill-ink" />
-              <text x="290" y="124" textAnchor="middle" className={T9}>
-                green
+              {flag}
+              <text x="60" y="140" textAnchor="middle" className={T9}>
+                player 1
               </text>
-              <text x="178" y="148" textAnchor="middle" className={T9}>
-                hazard
+              <text x="150" y="156" textAnchor="middle" className={T9}>
+                player 2
               </text>
-              <line x1="36" y1="176" x2="52" y2="176" strokeWidth="1.4" className="stroke-ink" />
-              <text x="44" y="198" textAnchor="middle" className={T9}>
-                tee
-              </text>
-              <text x="30" y="40" className={T10}>
+              <text x="30" y="30" className={T10}>
                 a two-player turn-based stochastic game
               </text>
-            </>
-          ),
-        },
-        {
-          caption: "Two policies leave the same tee: one solved blind to the opponent, one solved against their shot distribution.",
-          under: (
-            <>
-              <ellipse cx="290" cy="76" rx="52" ry="36" fill="none" strokeWidth="1" strokeDasharray="4 4" className="stroke-meta" />
-              <ellipse cx="178" cy="144" rx="34" ry="18" fill="none" strokeWidth="1" strokeDasharray="1.5 3" className="stroke-meta" />
-              <line x1="44" y1="180" x2="252" y2="112" strokeWidth="1.3" className="stroke-ink" />
-              <line x1="50" y1="180" x2="298" y2="68" strokeWidth="1.3" strokeDasharray="5 3" className="stroke-ink" />
-            </>
-          ),
-          node: (
-            <>
-              <line x1="298" y1="66" x2="298" y2="34" strokeWidth="1.2" className="stroke-ink" />
-              <path d="M298,36 L316,42 L298,48 Z" strokeWidth="1" className="fill-ink stroke-ink" />
-              <ellipse cx="252" cy="112" rx="28" ry="15" fill="none" strokeWidth="1" strokeDasharray="3 3" className="stroke-ink" />
-              <ellipse cx="298" cy="68" rx="28" ry="15" fill="none" strokeWidth="1" strokeDasharray="3 3" className="stroke-ink" />
-              <text x="248" y="142" textAnchor="middle" className={T9}>
-                opponent-blind
-              </text>
-              <text x="300" y="100" textAnchor="middle" className={T9}>
-                conditioned
-              </text>
-              <text x="178" y="148" textAnchor="middle" className={T9}>
-                hazard
-              </text>
-              <text x="30" y="40" className={T9}>
-                value iteration over match state × lie × distance
+              <text x="30" y="204" className={T9}>
+                state: distance × distance × shot difference
               </text>
             </>
           ),
         },
         {
-          caption: "Across every match state the gain is near zero. It exists in one narrow band, and opponent statistics that precise are not obtainable.",
+          caption: "Solved as a game, the best putt changes a little: a player who is behind should aim farther past the hole.",
           under: (
             <>
-              <line x1="34" y1="110" x2="334" y2="110" strokeWidth="1" className="stroke-ink" />
-              <line x1="34" y1="40" x2="34" y2="180" strokeWidth="1" className="stroke-hair" />
-              <path
-                d="M38,110 C70,108 92,112 120,110 C150,107 168,111 196,109 C212,108 220,74 236,76 C250,78 254,108 268,110 C292,113 312,108 332,110"
-                fill="none"
-                strokeWidth="1.6"
-                strokeLinejoin="round"
-                className="stroke-ink"
-              />
+              {green}
+              <line x1="60" y1="150" x2="308" y2="78.2" strokeWidth="1.3" strokeDasharray="5 3" className="stroke-ink" />
+              <circle cx="60" cy="150" r="2" className="fill-meta" />
             </>
           ),
           node: (
             <>
-              <line x1="236" y1="76" x2="236" y2="110" strokeWidth="1" strokeDasharray="2 3" className="stroke-meta" />
-              <text x="236" y="64" textAnchor="middle" className={T9}>
-                one narrow band
+              {flag}
+              <text x="296" y="110" textAnchor="middle" className={T9}>
+                stroke-play aim
               </text>
-              <text x="44" y="102" className={T9}>
-                no gain
+              <text x="308" y="54" textAnchor="middle" className={T9}>
+                match-play aim
               </text>
-              <text x="24" y="90" textAnchor="middle" transform="rotate(-90 24 90)" className={T9}>
-                gain
+              <text x="30" y="204" className={T9}>
+                solved by strategy iteration
               </text>
-              <text x="34" y="198" className={T9}>
-                match state · holes remaining × margin
+            </>
+          ),
+        },
+        {
+          caption: "The gain is small on average at every shot difference. The advice stands: play your own game.",
+          under: (
+            <>
+              <line x1="40" y1="60" x2="334" y2="60" strokeWidth="1" strokeDasharray="2 3" className="stroke-hair" />
+              <line x1="40" y1="160" x2="334" y2="160" strokeWidth="1" className="stroke-ink" />
+              {GAIN_MAX.map((v, i) => (
+                <line key={i} x1={gainX(i)} y1="160" x2={gainX(i)} y2={160 - gainH(v)} strokeWidth="1" className="stroke-meta" />
+              ))}
+              {GAIN_MEAN.map((v, i) => (
+                <rect key={i} x={gainX(i) - 6} y={160 - gainH(v)} width="12" height={gainH(v)} className="fill-ink" />
+              ))}
+            </>
+          ),
+          node: (
+            <>
+              {GAIN_MAX.map((v, i) =>
+                v > 0 ? (
+                  <circle key={i} cx={gainX(i)} cy={160 - gainH(v)} r="2.6" strokeWidth="1.1" className="fill-page stroke-ink" />
+                ) : null
+              )}
+              <text x="69" y="37.5" className={T9}>
+                average gain
+              </text>
+              <text x="169" y="37.5" className={T9}>
+                best case
+              </text>
+              <text x="334" y="55" textAnchor="end" className={T9}>
+                0.05 points
+              </text>
+              {GAIN_MEAN.map((_, i) => (
+                <text key={i} x={gainX(i)} y="174" textAnchor="middle" className={T9}>
+                  {i < 4 ? `−${4 - i}` : i - 4}
+                </text>
+              ))}
+              <text x="190" y="194" textAnchor="middle" className={T9}>
+                shot difference
               </text>
             </>
           ),
@@ -488,26 +509,28 @@ export function FigMatchPlay() {
        them resolve into the admission gap the others cannot explain.
    ═══════════════════════════════════════════════════════════════════════ */
 
+// Mean |SHAP value| for privately insured patients, read off the paper's
+// Figure 4. Sizes only: the published values carry no sign.
 const ATTRS = [
-  { label: "insurance", w: 112 },
-  { label: "ESI", w: 92 },
-  { label: "ethnicity", w: 62 },
-  { label: "age", w: -46 },
-  { label: "gender", w: -26 },
-  { label: "language", w: 8 },
+  { label: "insurance", v: 0.775 },
+  { label: "ESI", v: 0.18 },
+  { label: "age", v: 0.07 },
+  { label: "gender", v: 0.015 },
+  { label: "ethnicity", v: 0.01 },
+  { label: "language", v: 0.005 },
 ]
 const CHIP_Y = [58, 82, 106, 130, 154, 178]
 
 export function FigTriage() {
-  const ZERO = 176
+  const ZERO = 92
   const CHIP_X = 292
+  const width = (v: number) => (v / 0.775) * 230
   return (
     <Plate
-      label="Three panels. A cohort of patients sorted at triage into admitted and discharged, from six recorded attributes. The attributes stretch into Shapley attributions ranked by how much each carried the decision. Two of them resolve into the admission gap between private and federal insurance at equal severity."
+      label="Three panels. A cohort of patients sorted at triage into admitted and discharged, from six recorded attributes. The attributes stretch into bars ranked by how much each weighed in the model, for privately insured patients. Two of them resolve into the admission gap between private and federal insurance at equal severity."
       carriers={ATTRS.map((a, i) => {
-        const pos = a.w > 0
-        const w = Math.abs(a.w)
-        const barCx = pos ? ZERO + w / 2 : ZERO - w / 2
+        const w = width(a.v)
+        const barCx = ZERO + w / 2
         const barCy = 48 + i * 25
         // Panel three keeps the two that matter and retires the rest.
         const finale: Pose =
@@ -522,7 +545,7 @@ export function FigTriage() {
             className="fig-anim a-morph"
             style={morph({ x: barCx - CHIP_X, y: barCy - CHIP_Y[i], sx: w / 16, sy: 15 / 12 }, finale)}
           >
-            <rect x={CHIP_X - 8} y={CHIP_Y[i] - 6} width="16" height="12" className={pos ? "fill-ink" : "fill-meta"} />
+            <rect x={CHIP_X - 8} y={CHIP_Y[i] - 6} width="16" height="12" className="fill-ink" />
           </g>
         )
       })}
@@ -531,8 +554,8 @@ export function FigTriage() {
           caption: "Every arrival is sorted at the door: admitted, or sent home. Six attributes are on the record when that happens.",
           under: (
             <>
-              <rect x="152" y="40" width="80" height="50" strokeWidth="1.2" className="fill-page stroke-ink" />
-              <rect x="152" y="130" width="80" height="50" strokeWidth="1.2" className="fill-page stroke-ink" />
+              <rect x="138" y="40" width="80" height="50" strokeWidth="1.2" className="fill-page stroke-ink" />
+              <rect x="138" y="130" width="80" height="50" strokeWidth="1.2" className="fill-page stroke-ink" />
             </>
           ),
           node: (
@@ -543,12 +566,12 @@ export function FigTriage() {
               <text x="47" y="184" textAnchor="middle" className={T10}>
                 at triage
               </text>
-              <Arrow x1="76" y1="98" x2="146" y2="66" />
-              <Arrow x1="76" y1="118" x2="146" y2="156" />
-              <text x="192" y="70" textAnchor="middle" className={T11}>
+              <Arrow x1="76" y1="98" x2="132" y2="66" />
+              <Arrow x1="76" y1="118" x2="132" y2="156" />
+              <text x="178" y="70" textAnchor="middle" className={T11}>
                 admitted
               </text>
-              <text x="192" y="160" textAnchor="middle" className={T11}>
+              <text x="178" y="160" textAnchor="middle" className={T11}>
                 discharged
               </text>
               {ATTRS.map((a, i) => (
@@ -560,33 +583,17 @@ export function FigTriage() {
           ),
         },
         {
-          caption: "Shapley values weigh what each attribute contributed. Insurance status carried more than the severity index itself.",
+          caption: "For privately insured patients, insurance status weighed more in the model than the severity index itself.",
           under: <line x1={ZERO} y1="30" x2={ZERO} y2="192" strokeWidth="1" className="stroke-ink" />,
           node: (
             <>
-              <text x={ZERO} y="206" textAnchor="middle" className={T9}>
-                0
-              </text>
-              {ATTRS.map((a, i) => {
-                const pos = a.w > 0
-                const w = Math.abs(a.w)
-                return (
-                  <text
-                    key={a.label}
-                    x={pos ? ZERO + w + 7 : ZERO - w - 7}
-                    y={52 + i * 25}
-                    textAnchor={pos ? "start" : "end"}
-                    className={T10}
-                  >
-                    {a.label}
-                  </text>
-                )
-              })}
-              <text x="26" y="206" className={T9}>
-                ← discharged
-              </text>
-              <text x="334" y="206" textAnchor="end" className={T9}>
-                admitted →
+              {ATTRS.map((a, i) => (
+                <text key={a.label} x={ZERO - 7} y={52 + i * 25} textAnchor="end" className={T10}>
+                  {a.label}
+                </text>
+              ))}
+              <text x={ZERO} y="206" className={T9}>
+                mean |SHAP value|, private insurance
               </text>
             </>
           ),
@@ -607,10 +614,10 @@ export function FigTriage() {
                 federal plan
               </text>
               <line x1="140" y1="70" x2="200" y2="70" strokeWidth="1" strokeDasharray="2 3" className="stroke-meta" />
-              <text x="334" y="104" textAnchor="end" className={T9}>
+              <text x="334" y="86" textAnchor="end" className={T9}>
                 a gap severity
               </text>
-              <text x="334" y="116" textAnchor="end" className={T9}>
+              <text x="334" y="98" textAnchor="end" className={T9}>
                 does not explain
               </text>
               <text x="52" y="204" className={T9}>

@@ -30,11 +30,24 @@ export const allProjects: Project[] = [
   {
     id: "first-passage",
     researchId: "first-passage",
-    short: "Produce shelf life",
+    short: "Food waste reduction",
     blurb:
-      "Ripeness is modeled as a latent diffusion with learned drift and noise, seen only through photos of the fruit. Spoilage is the first time it crosses a threshold, so the forecast is a full distribution over days left. The test is storage temperatures the model never trained on.",
-    keywords: ["neural SDEs", "forecasting under uncertainty", "food waste"],
+      "Ripeness is modeled as a latent diffusion seen only through photos of the fruit, with temperature setting its pace through Arrhenius kinetics. Spoilage is the first time it crosses a threshold, so the forecast is a full distribution over days left. The test is storage temperatures the model never trained on.",
+    keywords: ["neural SDEs", "Arrhenius kinetics", "Fokker-Planck likelihood", "food waste"],
     links: [],
+  },
+  {
+    id: "match-play",
+    researchId: "match-play",
+    short: "Match play as a stochastic game",
+    blurb:
+      "Should a professional play differently because of who they are across from? Posed as a two-player game on tour shot data, the answer is almost always no: the edge is real in a narrow band of situations and swamped everywhere else by not knowing your opponent well enough. To our knowledge, it was the first use of turn-based stochastic games for strategy in sport.",
+    keywords: ["game theory", "Nash equilibrium", "stochastic games", "strategy iteration", "Markov decision processes"],
+    links: [
+      { label: "Paper", href: "https://link.springer.com/article/10.1007/s00180-024-01555-5" },
+      { label: "Preprint", href: "https://arxiv.org/abs/2309.14403" },
+      { label: "Repository", href: "https://github.com/nishadw/game-theory-golf" },
+    ],
   },
   {
     id: "difficulty",
@@ -42,7 +55,7 @@ export const allProjects: Project[] = [
     short: "Difficulty calibration",
     blurb:
       "Benchmarks call a problem easy, medium or hard, which tells you almost nothing. This puts difficulty on a continuous scale learned from how people and models actually did, so accuracy becomes a curve and you can see exactly where a model gives out.",
-    keywords: ["item-response theory", "Glicko-2 rating", "difficulty calibration", "generalization"],
+    keywords: ["latent difficulty estimation", "item-response theory", "Glicko-2 rating", "LLM generalization"],
     links: [
       { label: "Paper", href: "https://arxiv.org/abs/2409.18433" },
       { label: "Repository", href: "https://github.com/umd-huang-lab/Easy2Hard-Bench" },
@@ -53,22 +66,9 @@ export const allProjects: Project[] = [
     ],
   },
   {
-    id: "match-play",
-    researchId: "match-play",
-    short: "Match play as an MDP",
-    blurb:
-      "Should a professional play differently because of who they are across from? Posed as a two-player game on tour shot data, the answer is almost always no: the edge is real in a narrow band of situations and swamped everywhere else by not knowing your opponent well enough.",
-    keywords: ["game theory", "Markov decision processes", "stochastic games", "value iteration"],
-    links: [
-      { label: "Paper", href: "https://link.springer.com/article/10.1007/s00180-024-01555-5" },
-      { label: "Preprint", href: "https://arxiv.org/abs/2309.14403" },
-      { label: "Repository", href: "https://github.com/nishadw/game-theory-golf" },
-    ],
-  },
-  {
     id: "triage",
     researchId: "triage",
-    short: "Implicit bias in triage",
+    short: "Trials of Triage",
     blurb:
       "Who gets admitted at the emergency room door, and what actually decided it. At the same severity, patients on federally run insurance were admitted less often than those on private plans. Language, against expectation, was not a barrier.",
     keywords: ["Shapley attribution", "game-theoretic interpretability", "ensemble classification"],
