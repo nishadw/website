@@ -26,30 +26,20 @@ export type Paper = {
 export const SELF = "Nishad Wajge"
 
 // The single source for paper titles. Projects that are papers resolve their
-// title from here, so the two can never drift apart. Newest first.
+// title from here, so the two can never drift apart. Newest first;
+// within a year, first-author work leads.
 // Citation details are from Crossref and arXiv.
 export const allResearch: Paper[] = [
   {
     id: "first-passage",
-    title: "Forecasting Produce Shelf Life with Neural SDEs",
+    title: "Neural Stochastic Differential Equations for Food Waste Reduction",
     publisher: "In preparation",
     funding: "USDA",
     href: "",
   },
   {
-    id: "difficulty",
-    title: "Easy2Hard-Bench",
-    publisher: "NeurIPS 2024",
-    role: "Research assistant",
-    year: 2024,
-    href: "https://neurips.cc/virtual/2024/poster/97554",
-    publishedTitle:
-      "Easy2Hard-Bench: Standardized Difficulty Labels for Profiling LLM Performance and Generalization",
-    details: "Datasets and Benchmarks Track",
-  },
-  {
     id: "match-play",
-    title: "A Game-Theoretic Study of Adversary Strategy in Golf",
+    title: "Should Sports Professionals Consider Their Adversary’s Strategy?",
     publisher: "Computational Statistics",
     year: 2024,
     href: "https://link.springer.com/article/10.1007/s00180-024-01555-5",
@@ -59,6 +49,17 @@ export const allResearch: Paper[] = [
     details: "40(4), 2005–2029",
     doi: "10.1007/s00180-024-01555-5",
     presented: ["INFORMS Annual Meeting, Indianapolis, October 2022 (youngest presenter)"],
+  },
+  {
+    id: "difficulty",
+    title: "Easy2Hard-Bench",
+    publisher: "NeurIPS 2024",
+    role: "Research assistant, Furong Huang Lab",
+    year: 2024,
+    href: "https://neurips.cc/virtual/2024/poster/97554",
+    publishedTitle:
+      "Easy2Hard-Bench: Standardized Difficulty Labels for Profiling LLM Performance and Generalization",
+    details: "Datasets and Benchmarks Track",
   },
   {
     id: "triage",

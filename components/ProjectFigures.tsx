@@ -73,7 +73,7 @@ function Arrow({
 }
 
 /* ═══════════════════════════════════════════════════════════════════════
-   1 · Forecasting produce shelf life with neural SDEs
+   1 · Neural SDEs for food waste reduction
        Four photographs become four points on a latent path, then four
        marks of history on a forecast axis.
    ═══════════════════════════════════════════════════════════════════════ */

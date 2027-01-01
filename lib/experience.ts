@@ -22,15 +22,15 @@ export const allExperience: ExpEntry[] = [
     role: "Software Engineer Intern",
     period: "Jun–Sep 2026",
     points: [
-      "Shipped on-device speaker identification to a production vehicle fleet",
-      "Designed the statistical test that decides when a retrained model ships",
+      "Shipped multilingual speaker identification so automakers can personalize Alexa",
+      "Designed encrypted, cloud-free voiceprint storage synced across driver profiles",
     ],
   },
   {
     id: "amazon-leo",
     org: "Amazon",
     unit: "Leo",
-    role: "Machine Learning Engineer",
+    role: "Engineering Lead (contract)",
     period: "Jan–May 2026",
     points: [
       "Forecast international space policy a year ahead from published research",
@@ -60,7 +60,7 @@ export const allExperience: ExpEntry[] = [
   {
     id: "gdit-lead",
     org: "General Dynamics Information Technology",
-    role: "Machine Learning Engineer",
+    role: "Engineering Lead (contract)",
     period: "Jan–May 2025",
     points: [
       "Led a team building a retrieval assistant over an agency's record corpus",
@@ -70,7 +70,7 @@ export const allExperience: ExpEntry[] = [
   {
     id: "bah",
     org: "Booz Allen Hamilton",
-    role: "Engineering Project Manager",
+    role: "Project Manager (contract)",
     period: "Sep–Dec 2024",
     points: [
       "Automated medical policy review, keeping human judgment at each decision",
