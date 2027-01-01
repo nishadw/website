@@ -3,6 +3,7 @@ import Link from "next/link"
 import Footer from "@/components/Footer"
 import PageHeader from "@/components/PageHeader"
 import Publication from "@/components/Publication"
+import SectionHeader from "@/components/SectionHeader"
 import { researchProjects } from "@/lib/projects"
 import { allResearch, paperById } from "@/lib/research"
 
@@ -20,6 +21,17 @@ const papersLd = allResearch
     isPartOf: p.publisher,
     author: p.authors!.map((name) => ({ "@type": "Person", name })),
   }))
+
+const entries = researchProjects.flatMap((project) => {
+  const paper = project.researchId ? paperById(project.researchId) : undefined
+  return paper ? [{ paper, project }] : []
+})
+
+// A paper with nowhere to link yet is still in preparation.
+const sections = [
+  { label: "In preparation", papers: entries.filter((e) => !e.paper.href) },
+  { label: "Publications", papers: entries.filter((e) => e.paper.href) },
+]
 
 export const metadata: Metadata = {
   title: "Research · Nishad Wajge",
@@ -48,12 +60,14 @@ export default function ResearchPage() {
           }
         />
 
-        <section aria-label="Publications" className="mt-4">
-          {researchProjects.map((p) => {
-            const paper = p.researchId ? paperById(p.researchId) : undefined
-            return paper ? <Publication key={p.id} paper={paper} project={p} /> : null
-          })}
-        </section>
+        {sections.map(({ label, papers }) => (
+          <section key={label} className="mb-14">
+            <SectionHeader label={label} />
+            {papers.map(({ paper, project }) => (
+              <Publication key={paper.id} paper={paper} project={project} />
+            ))}
+          </section>
+        ))}
 
         <Footer className="mt-12" />
 
